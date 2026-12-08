@@ -24,6 +24,12 @@ const appSchema: Record<ProjectSlug, AppMeta> = {
     os: 'Android',
     store: { url: bookbridgePlayUrl, price: '0', currency: 'XAF' }
   },
+  sendeur: {
+    id: absoluteUrl('/#sendeur'),
+    type: 'MobileApplication',
+    category: 'FinanceApplication',
+    os: 'Android, Web'
+  },
   eventra: { id: absoluteUrl('/#eventra'), type: 'WebApplication', category: 'BusinessApplication', os: 'Web' }
 };
 
@@ -98,11 +104,19 @@ export function homeJsonLd(c: SiteContent) {
         knowsLanguage: availableLanguage,
         sameAs: site.sameAs,
         knowsAbout: site.expertise,
-        founder: team.members.map((member) => ({
+        founder: team.members
+          .filter((member) => member.isFounder)
+          .map((member) => ({
+            '@type': 'Person',
+            name: member.name,
+            jobTitle: member.role,
+            sameAs: Object.values(member.profiles).filter((url): url is string => Boolean(url))
+          })),
+        employee: team.members.map((member) => ({
           '@type': 'Person',
           name: member.name,
           jobTitle: member.role,
-          sameAs: [member.profiles.linkedin, member.profiles.github]
+          sameAs: Object.values(member.profiles).filter((url): url is string => Boolean(url))
         })),
         contactPoint: {
           '@type': 'ContactPoint',

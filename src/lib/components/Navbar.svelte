@@ -1,36 +1,23 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { fade, fly } from 'svelte/transition';
   import { Menu, X, Sun, Moon, Languages } from '@lucide/svelte';
   import { page } from '$app/state';
-  import { localizePath, sectionHref, stripLangPrefix } from '$lib/config/site';
+  import { localizePath, sectionHref, stripLangPrefix, whatsappUrl } from '$lib/config/site';
   import { t } from '$lib/data/content';
-  import logo from '$lib/assets/devsafe-logo.svg';
+  import BrandIcon from './BrandIcon.svelte';
+  import logoDark from '$lib/assets/devsafe-logo-dark.webp';
+  import logoLight from '$lib/assets/devsafe-logo-light.webp';
 
   const c = $derived(t());
   const navigation = $derived(c.navigation);
-  // Same page in the other language. Also lets the prerender crawler discover every /fr page.
   const switchHref = $derived(localizePath(stripLangPrefix(page.url.pathname), c.ui.languageSwitch.hreflang));
   const linkHref = (href: string) => sectionHref(href, c.meta.lang, page.url.pathname);
 
-  let scrolled = $state(false);
   let mobileOpen = $state(false);
   let isLight = $state(false);
 
-  function handleScroll() {
-    scrolled = window.scrollY > 50;
-  }
-
   onMount(() => {
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-
-    // Dark is the default; light only applies once a visitor has chosen it (see app.html).
     isLight = document.documentElement.classList.contains('light');
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
   });
 
   function toggleTheme() {
@@ -53,34 +40,28 @@
   }
 </script>
 
-<nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 {scrolled ? 'bg-ds-bg/90 backdrop-blur-md' : 'bg-transparent'}">
-  <div class="max-w-7xl mx-auto px-6 flex justify-between items-center transition-all duration-300 {scrolled ? 'py-3' : 'py-5'}">
-    <!-- Logo -->
-    <a href={c.meta.home} class="flex items-center gap-2.5 group focus:outline-none" onclick={closeMobile}>
-      <div class="relative flex items-center justify-center">
-        <img src={logo} alt={c.ui.logoAlt} width="208" height="228" class="h-10 w-auto transition-transform duration-300 group-hover:scale-105" />
-      </div>
-      <span class="font-body text-xl font-bold tracking-tight">
+<nav class="fixed top-0 left-0 w-full z-50 bg-ds-bg/95 backdrop-blur-md border-b border-ds-border">
+  <div class="max-w-6xl mx-auto px-6 py-3.5 flex justify-between items-center">
+    <a href={c.meta.home} class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent rounded-md" onclick={closeMobile}>
+      <img src={logoDark} alt={c.ui.logoAlt} width="673" height="527" class="logo-dark h-8 sm:h-9 w-auto" />
+      <img src={logoLight} alt={c.ui.logoAlt} width="673" height="527" class="logo-light h-8 sm:h-9 w-auto" />
+      <span class="font-body text-lg font-bold tracking-tight">
         <span class="text-ds-fg">{navigation.logo.textDev}</span><span class="text-ds-accent">{navigation.logo.textSafe}</span>
       </span>
     </a>
 
-    <!-- Desktop Menu Links -->
-    <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+    <div class="hidden lg:flex items-center gap-7">
       {#each navigation.links as link}
-        <a 
-          href={linkHref(link.href)} 
-          class="whitespace-nowrap text-sm font-body font-medium text-ds-fg-muted hover:text-ds-accent transition-colors duration-200 relative py-1.5 group/navlink"
+        <a
+          href={linkHref(link.href)}
+          class="whitespace-nowrap text-sm font-body font-medium text-ds-fg-muted hover:text-ds-fg transition-colors"
         >
           {link.name}
-          <span class="absolute bottom-0 left-1/2 w-0 h-[2px] bg-gradient-to-r from-ds-accent to-ds-accent-2 transition-all duration-300 -translate-x-1/2 group-hover/navlink:w-full"></span>
         </a>
       {/each}
     </div>
 
-    <!-- Desktop Actions -->
-    <div class="hidden lg:flex items-center gap-4">
-      <!-- Language Toggle (a real link so crawlers find both versions) -->
+    <div class="hidden lg:flex items-center gap-2.5">
       <a
         href={switchHref}
         hreflang={c.ui.languageSwitch.hreflang}
@@ -88,16 +69,15 @@
         aria-label={c.ui.languageSwitch.label}
         title={c.ui.languageSwitch.label}
         data-sveltekit-noscroll
-        class="inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-md border border-ds-border text-xs font-mono font-medium text-ds-fg-muted hover:text-ds-accent hover:border-ds-accent/60 transition-colors"
+        class="inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-ds-border text-xs font-mono font-medium text-ds-fg-muted hover:text-ds-fg hover:border-ds-accent/60 transition-colors"
       >
         <Languages class="w-3.5 h-3.5" aria-hidden="true" />
         {c.ui.languageSwitch.text}
       </a>
 
-      <!-- Theme Toggle -->
-      <button 
+      <button
         onclick={toggleTheme}
-        class="text-ds-fg-muted hover:text-ds-accent p-2 rounded-md hover:bg-ds-elevated/40 transition-colors focus:outline-none"
+        class="text-ds-fg-muted hover:text-ds-fg p-2 rounded-md border border-ds-border hover:border-ds-accent/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"
         aria-label={c.ui.themeToggle}
       >
         {#if isLight}
@@ -107,23 +87,19 @@
         {/if}
       </button>
 
-      <a 
-        href={linkHref(navigation.actions.ghost.href)} 
-        class="hidden xl:inline-flex whitespace-nowrap border border-ds-accent/60 text-ds-accent px-5 py-2 rounded-lg text-xs font-medium hover:bg-ds-accent/10 transition-all duration-200"
+      <a
+        href={whatsappUrl(c.whatsapp.message)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={c.whatsapp.ariaLabel}
+        class="whitespace-nowrap inline-flex items-center gap-1.5 bg-ds-whatsapp text-white px-3.5 py-2 rounded-md text-xs font-semibold hover:bg-ds-whatsapp-hover transition-colors"
       >
-        {navigation.actions.ghost.text}
-      </a>
-      <a 
-        href={linkHref(navigation.actions.primary.href)} 
-        class="whitespace-nowrap bg-ds-primary text-ds-on-primary px-5 py-2 rounded-lg text-sm font-medium hover:bg-ds-primary-hover active:scale-95 transition-all duration-200 shadow-[0_0_16px_rgb(var(--ds-accent)/0.15)] hover:shadow-[0_0_24px_rgb(var(--ds-accent)/0.25)]"
-      >
-        {navigation.actions.primary.text}
+        <BrandIcon name="whatsapp" class="w-3.5 h-3.5 shrink-0" />
+        <span>{c.whatsapp.short}</span>
       </a>
     </div>
 
-    <!-- Mobile Actions & Menu Toggle -->
     <div class="flex items-center gap-2 lg:hidden">
-      <!-- Language Toggle (a real link so crawlers find both versions) -->
       <a
         href={switchHref}
         hreflang={c.ui.languageSwitch.hreflang}
@@ -132,85 +108,77 @@
         title={c.ui.languageSwitch.label}
         data-sveltekit-noscroll
         onclick={closeMobile}
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-ds-border text-xs font-mono font-medium text-ds-fg-muted hover:text-ds-accent hover:border-ds-accent/60 transition-colors"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-ds-border text-xs font-mono font-medium text-ds-fg-muted hover:text-ds-fg transition-colors"
       >
         <Languages class="w-3.5 h-3.5" aria-hidden="true" />
         {c.ui.languageSwitch.text}
       </a>
 
-      <!-- Theme Toggle -->
-      <button 
+      <button
         onclick={toggleTheme}
-        class="text-ds-fg-muted hover:text-ds-accent p-2 rounded-md hover:bg-ds-elevated/40 transition-colors focus:outline-none"
+        class="text-ds-fg-muted hover:text-ds-fg p-2 rounded-md border border-ds-border transition-colors focus:outline-none"
         aria-label={c.ui.themeToggle}
       >
         {#if isLight}
-          <Moon class="w-5 h-5" />
+          <Moon class="w-4 h-4" />
         {:else}
-          <Sun class="w-5 h-5" />
+          <Sun class="w-4 h-4" />
         {/if}
       </button>
 
-      <button 
-        class="text-ds-fg hover:text-ds-accent transition-colors focus:outline-none p-1.5 rounded-lg bg-ds-surface/50 border border-ds-border/50" 
+      <button
+        class="text-ds-fg p-1.5 rounded-md bg-ds-surface border border-ds-border"
         onclick={toggleMobile}
         aria-label={c.ui.menuToggle}
         aria-expanded={mobileOpen}
       >
         {#if mobileOpen}
-          <X class="w-6 h-6" />
+          <X class="w-5 h-5" />
         {:else}
-          <Menu class="w-6 h-6" />
+          <Menu class="w-5 h-5" />
         {/if}
       </button>
     </div>
   </div>
-  <div class="toghu-band toghu-band--nav" aria-hidden="true"></div>
 </nav>
 
-<!-- Mobile Navigation Menu Overlay -->
 {#if mobileOpen}
-  <!-- Backdrop -->
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div 
-    class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden" 
-    transition:fade={{ duration: 200 }}
+  <div
+    class="fixed inset-0 bg-black/60 z-40 lg:hidden"
     onclick={closeMobile}
   ></div>
 
-  <!-- Menu Drawer -->
-  <div 
-    class="fixed top-[78px] left-0 w-full bg-ds-surface/95 backdrop-blur-lg border-b border-ds-border z-40 lg:hidden p-6 flex flex-col gap-6"
-    transition:fly={{ y: -20, duration: 250 }}
-  >
-    <div class="flex flex-col gap-4">
+  <div class="fixed top-[63px] left-0 w-full bg-ds-surface border-b border-ds-border z-40 lg:hidden p-6 flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
       {#each navigation.links as link}
-        <a 
-          href={linkHref(link.href)} 
-          class="text-base font-body font-medium text-ds-fg hover:text-ds-accent transition-colors py-2 border-b border-ds-border/30"
+        <a
+          href={linkHref(link.href)}
+          class="text-base font-body font-medium text-ds-fg hover:text-ds-accent transition-colors py-2 border-b border-ds-border"
           onclick={closeMobile}
         >
           {link.name}
         </a>
       {/each}
     </div>
-    
-    <div class="flex flex-col gap-3 pt-2">
-      <a 
-        href={linkHref(navigation.actions.ghost.href)} 
-        class="w-full text-center border border-ds-accent text-ds-accent py-3 rounded-lg text-sm font-medium hover:bg-ds-accent/10 transition-colors"
-        onclick={closeMobile}
-      >
-        {navigation.actions.ghost.text}
-      </a>
-      <a 
-        href={linkHref(navigation.actions.primary.href)} 
-        class="w-full text-center bg-ds-primary text-ds-on-primary py-3 rounded-lg text-sm font-medium hover:bg-ds-primary-hover transition-all shadow-[0_0_16px_rgb(var(--ds-accent)/0.15)]"
-        onclick={closeMobile}
-      >
-        {navigation.actions.primary.text}
-      </a>
-    </div>
+
+    <a
+      href={whatsappUrl(c.whatsapp.message)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={c.whatsapp.ariaLabel}
+      class="w-full inline-flex items-center justify-center gap-2 bg-ds-whatsapp text-white py-3 rounded-md text-sm font-semibold hover:bg-ds-whatsapp-hover transition-colors"
+      onclick={closeMobile}
+    >
+      <BrandIcon name="whatsapp" class="w-4 h-4 shrink-0" />
+      <span>{c.whatsapp.label}</span>
+    </a>
   </div>
 {/if}
+
+<style>
+  .logo-light { display: none; }
+  :global(.light) .logo-dark { display: none; }
+  :global(.light) .logo-light { display: block; }
+</style>

@@ -7,15 +7,15 @@ import type { SitemapEntry } from './sitemap';
  * page's copy or visuals; shared chrome (navbar, footer) doesn't count. Keyed by slug, so
  * `npm run check` fails until a new service or project gets a date.
  */
-const homeUpdated = '2026-11-15';
+const homeUpdated = '2026-12-08';
 const serviceUpdated: Record<ServiceSlug, string> = {
-  cybersecurity: '2026-09-30',
-  'software-development': '2026-09-30',
-  'design-branding': '2026-09-30'
+  cybersecurity: '2026-12-08',
+  'software-development': '2026-12-08'
 };
 const projectUpdated: Record<ProjectSlug, string> = {
   bookbridge: '2026-11-07',
-  eventra: '2026-09-30'
+  sendeur: '2026-12-08',
+  eventra: '2026-12-08'
 };
 
 /**
@@ -65,7 +65,7 @@ type DynamicSource = {
 
 export const dynamicSources: DynamicSource[] = [
   {
-    // One page per agency service (cybersecurity, software development, design & branding).
+    // One page per agency service (cybersecurity, software-development).
     route: '/services/[slug]',
     load: () =>
       en.services.items.map((service): SitemapEntry => ({

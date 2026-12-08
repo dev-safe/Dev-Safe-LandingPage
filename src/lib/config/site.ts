@@ -25,15 +25,15 @@ export const site = {
   sameAs: Object.values(social),
   /** Topics the organisation is expert in (JSON-LD `knowsAbout`). */
   expertise: [
+    'Rust',
+    'Systems engineering',
+    'Backend architecture',
     'Cybersecurity',
     'Penetration testing',
     'Security audits',
-    'Vulnerability assessment',
-    'Secure software development',
-    'Web development',
-    'Mobile app development',
+    'PostgreSQL',
+    'ConnectRPC',
     'SvelteKit',
-    'Rust',
     'Flutter'
   ]
 } as const;

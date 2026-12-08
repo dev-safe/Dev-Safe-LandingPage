@@ -11,29 +11,29 @@ const details: DetailContent = {
     work: 'Client work',
     products: 'Products',
     learnMore: 'Learn more',
-    readCaseStudy: 'Read the case study',
-    bookConsultation: 'Book a free consultation',
-    otherServices: 'Other services',
+    readCaseStudy: 'Read case study',
+    bookConsultation: 'Start a project',
+    otherServices: 'Other service',
     faqHeading: 'Frequently asked questions',
     recognitionHeading: 'Recognition',
-    ownedProduct: 'Owned by DevSafe',
+    ownedProduct: 'Owned product',
     clientProject: 'Client project',
     caseStudies: 'Case studies',
-    moreWork: 'More of our work'
+    moreWork: 'More work'
   },
 
   services: {
     cybersecurity: {
-      seoTitle: 'Penetration Testing & Security Audits in Cameroon | DevSafe',
+      seoTitle: 'Cybersecurity & Penetration Testing in Cameroon | DevSafe',
       seoDescription:
         'Security audits and penetration testing from Yaoundé. We test your systems like an attacker, then give you a plain-language report and a prioritised fix plan.',
-      h1: 'Security audits and penetration testing in Cameroon',
+      h1: 'Cybersecurity & penetration testing',
       lead: 'We test your systems the way an attacker would, then hand you a plain-language report and a prioritised plan to fix what matters first.',
       formService: 'security',
       includes: {
         heading: 'What an audit covers',
         items: [
-          { title: 'Authentication & access control', text: 'Who can log in, what each account can reach, and whether one user can see or change another user’s data.' },
+          { title: 'Authentication & access control', text: 'Who can log in, what each account can reach, and whether IDOR lets one user see or change another user’s data.' },
           { title: 'Data protection & encryption', text: 'How sensitive data is stored and transmitted, and whether it stays protected if something leaks.' },
           { title: 'API & input validation', text: 'Whether your forms and APIs reject malicious input instead of trusting it.' },
           { title: 'Server & hosting configuration', text: 'Exposed services, default settings and secrets that should never be public.' },
@@ -44,7 +44,7 @@ const details: DetailContent = {
         heading: 'How it works',
         steps: [
           { title: 'Free consultation', text: 'Tell us what you run. We reply within 24 hours with a clear plan and a free security pre-audit.' },
-          { title: 'Scope & confidentiality', text: 'We agree on what to test in a written proposal. Your work stays confidential: most of our clients work with us under NDA.' },
+          { title: 'Scope & NDA', text: 'We agree on what to test in a written proposal. Most of our clients work with us under mutual NDA.' },
           { title: 'Testing', text: 'We probe your systems the way an attacker would, across the areas listed above.' },
           { title: 'Report & fix plan', text: 'You receive a plain-language report and a prioritised plan to fix what matters first.' }
         ]
@@ -52,20 +52,20 @@ const details: DetailContent = {
       audience: {
         heading: 'Who it’s for',
         items: [
-          'Businesses that handle customer or payment data',
+          'Businesses handling customer or payment data',
           'Schools and universities running online services',
           'Institutions moving their services online',
-          'Teams about to launch a website or app'
+          'Teams about to launch a website, API or mobile app'
         ]
       },
       faq: [
         {
           q: 'How much does a security audit cost?',
-          a: 'It depends on what we test. Our pricing is built for local institutions, not multinational budgets, and you get a written proposal within 24 hours of your free consultation.'
+          a: 'It depends on what we test. Our pricing is built for local institutions, not multinational budgets, and you get a written proposal within 24 hours of your consultation.'
         },
         {
           q: 'Will our findings stay confidential?',
-          a: 'Yes. We are confidential by default and most of our clients work with us under NDA. We protect your business the way we protect your data.'
+          a: 'Yes. Confidentiality is our default and most of our clients work with us under NDA.'
         },
         {
           q: 'What do we receive at the end?',
@@ -73,114 +73,81 @@ const details: DetailContent = {
         },
         {
           q: 'Can you audit systems DevSafe didn’t build?',
-          a: 'Yes. We audit your existing websites, apps and APIs, whoever built them.'
+          a: 'Yes. We audit existing websites, apps and APIs, whoever built them.'
         }
       ]
     },
 
     'software-development': {
-      seoTitle: 'Secure Web & Mobile App Development in Cameroon | DevSafe',
+      seoTitle: 'Rust, Web & Mobile Software Development in Cameroon | DevSafe',
       seoDescription:
-        'Websites, mobile apps and web platforms built in Yaoundé with SvelteKit, Rust and Flutter, and checked for vulnerabilities before handover.',
-      h1: 'Secure websites, mobile apps and web platforms',
-      lead: 'Websites, mobile apps and web platforms that are fast, easy to manage and security-reviewed before launch, from the team that ships its own products.',
+        'Memory-safe Rust backends (Axum, Tokio, ConnectRPC, PostgreSQL RLS, Diesel, Argon2), SvelteKit web apps and Flutter mobile apps built in Yaoundé.',
+      h1: 'Software development in Rust, web & mobile',
+      lead: 'Production backends written in Rust, paired with fast SvelteKit web platforms and low-bandwidth Flutter Android apps—all security-reviewed before handover.',
       formService: 'software',
       includes: {
         heading: 'What we build',
         items: [
-          { title: 'Websites', text: 'Fast, bilingual-ready sites that are easy to manage and rank well on search engines.' },
-          { title: 'Mobile apps', text: 'Android apps built with Flutter, like our own BookBridge.' },
-          { title: 'Web platforms & APIs', text: 'Rust services with typed gRPC and ConnectRPC APIs behind SvelteKit front ends.' },
-          { title: 'Secure databases', text: 'PostgreSQL with row-level security, so each user only reaches their own data.' },
-          { title: 'Mobile Money payments', text: 'MTN and Orange Mobile Money flows, as in Eventra and BookBridge.' }
+          {
+            title: 'Rust backend systems',
+            text: 'Memory-safe services using Rust (Edition 2024), Axum and Tokio—low server footprint without garbage-collection pauses.'
+          },
+          {
+            title: 'Typed ConnectRPC & gRPC APIs',
+            text: 'Schema-first Protobuf contracts shared cleanly between Rust backends, SvelteKit web apps and Flutter clients.'
+          },
+          {
+            title: 'PostgreSQL & Diesel security',
+            text: 'PostgreSQL with Row-Level Security, Diesel migrations, Argon2 hashing and layered JWT auth to prevent IDOR.'
+          },
+          {
+            title: 'Web & Flutter apps',
+            text: 'Bilingual-ready SvelteKit web platforms and lightweight Android apps in Flutter built for low-data networks.'
+          },
+          {
+            title: 'Mobile Money pipelines',
+            text: 'Automated MTN and Orange Mobile Money collections, escrow and payouts, as shipped in SENDEUR, Eventra and BookBridge.'
+          }
         ]
       },
       process: {
         heading: 'How we work',
         steps: [
-          { title: 'Plan', text: 'A free consultation, a custom architecture diagram and a written proposal within 24 hours.' },
-          { title: 'Build', text: 'Security designed in from day one: encrypted data, least-privilege access and protected secrets.' },
-          { title: 'Security review', text: 'Everything we build is checked for vulnerabilities before handover.' },
-          { title: 'Ship', text: 'We deploy and hand over a product your team can run.' }
+          { title: 'Architecture & scope', text: 'Free consultation, system diagram and a written proposal within 24 hours.' },
+          { title: 'Contracts & schema', text: 'Protobuf contracts, SQL schemas and Row-Level Security boundaries locked down up front.' },
+          { title: 'Implementation', text: 'Strictly typed Rust services and SvelteKit/Flutter clients built with automated tests.' },
+          { title: 'Security audit & ship', text: 'Endpoint and dependency review before handover, with full client IP ownership.' }
         ]
       },
       audience: {
         heading: 'Who it’s for',
         items: [
-          'Businesses that need a website, app or internal platform',
+          'Platforms handling Mobile Money payments, escrow or payouts',
+          'Businesses needing a fast, secure website, API or internal tool',
           'Schools and institutions taking their services digital',
-          'Event organisers and marketplaces that take Mobile Money payments',
-          'Founders who need a secure first version of their product'
+          'Founders migrating fragile backends or launching a secure v1'
         ]
       },
       stack: {
-        heading: 'Our stack',
-        items: ['SvelteKit', 'Rust', 'Flutter', 'PostgreSQL', 'ConnectRPC', 'gRPC', 'FastAPI']
+        heading: 'Core stack',
+        items: ['Rust (Edition 2024)', 'Axum', 'Tokio', 'ConnectRPC', 'gRPC / Protobuf', 'PostgreSQL (RLS)', 'Diesel', 'Argon2', 'SvelteKit', 'Flutter']
       },
       faq: [
+        {
+          q: 'Why build backends in Rust?',
+          a: 'Rust eliminates entire classes of memory and concurrency bugs at compile time, uses minimal RAM and stays fast under load—which matters when hosting budgets and bandwidth are tight.'
+        },
         {
           q: 'Can you integrate MTN and Orange Mobile Money?',
-          a: 'Yes. Eventra, which we built for a client, pays organisers out through MTN and Orange Mobile Money, and our CTO built BookBridge’s automated multi-party mobile payment pipeline.'
+          a: 'Yes. Eventra pays organisers out through MTN and Orange Mobile Money, SENDEUR bridges Mobile Money wallets, and our CTO built BookBridge’s multi-party mobile payment pipeline.'
         },
         {
-          q: 'Do you build Android apps?',
-          a: 'Yes. We build mobile apps with Flutter; our own product BookBridge is a lightweight Android app on Google Play, designed for low data use.'
-        },
-        {
-          q: 'How do you keep what you build secure?',
-          a: 'Security is designed in from day one, and everything we build is checked for vulnerabilities before handover.'
+          q: 'Do you build Android apps as well as web apps?',
+          a: 'Yes. We build mobile apps with Flutter (like BookBridge on Google Play and SENDEUR) and web platforms with SvelteKit.'
         },
         {
           q: 'How do we get started?',
-          a: 'Book a free consultation. We reply within 24 hours with a clear plan, a free security pre-audit and a written proposal.'
-        }
-      ]
-    },
-
-    'design-branding': {
-      seoTitle: 'Logo, UI/UX & Brand Identity Design in Cameroon | DevSafe',
-      seoDescription:
-        'Logos, interfaces and brand identities that make your institution look professional, designed in Yaoundé by the team that also builds your software.',
-      h1: 'Logo, UI/UX and brand identity design',
-      lead: 'Logos, interfaces and brand identities that make your institution look professional, designed by the same team that builds and secures your software.',
-      formService: 'branding',
-      includes: {
-        heading: 'What we design',
-        items: [
-          { title: 'Logo design', text: 'A clear mark that works on a sign, a phone screen and a favicon.' },
-          { title: 'UI/UX design', text: 'Interfaces for websites and apps that people understand at first glance.' },
-          { title: 'Brand identity', text: 'Colours, type and usage rules so everything you publish looks consistent.' }
-        ]
-      },
-      process: {
-        heading: 'How we work',
-        steps: [
-          { title: 'Free consultation', text: 'Tell us about your institution and your audience. We reply within 24 hours.' },
-          { title: 'Proposal', text: 'A written proposal within 24 hours, with pricing built for local institutions.' },
-          { title: 'Design', text: 'We design your identity and interfaces with you.' },
-          { title: 'Build-ready handover', text: 'Because we also build software, your designs are ready to become a real website or app.' }
-        ]
-      },
-      audience: {
-        heading: 'Who it’s for',
-        items: [
-          'Institutions that want to look professional online',
-          'New businesses that need a logo and identity',
-          'Teams planning a website or app that needs a clear interface'
-        ]
-      },
-      faq: [
-        {
-          q: 'Can you design and build the app too?',
-          a: 'Yes. The same team designs, builds and secures it, so nothing gets lost between design and development.'
-        },
-        {
-          q: 'Where is DevSafe based?',
-          a: 'In Yaoundé, Cameroon. Our pricing is built for local institutions, not multinational budgets.'
-        },
-        {
-          q: 'How do we get started?',
-          a: 'Book a free consultation and we reply within 24 hours with a clear plan and a written proposal.'
+          a: 'Book a free consultation. We reply within 24 hours with a clear plan and written proposal.'
         }
       ]
     }
@@ -223,6 +190,33 @@ const details: DetailContent = {
       ]
     },
 
+    sendeur: {
+      seoTitle: 'SENDEUR: Social Payments, Digital Wallet & Merchant App | DevSafe',
+      seoDescription:
+        'SENDEUR combines a digital wallet, QR scan-to-pay, Mobile Money transfers, merchant payments, tiered KYC and chat on a Rust Axum + ConnectRPC backend.',
+      kind: 'client',
+      features: {
+        heading: 'What it does',
+        items: [
+          { title: 'QR scan & instant transfers', text: 'Scan, pay, receive and send funds between people and merchants from one wallet screen.' },
+          { title: 'Mobile Money bridge', text: 'Top up balances, withdraw funds and send directly to Mobile Money accounts.' },
+          { title: 'Merchant payments & bills', text: 'Pay merchants, accept customer payments and track utility or recurring bills in-app.' },
+          { title: 'Tiered KYC verification', text: 'Progressive identity verification levels (Verify ID) tied to account security and limits.' },
+          { title: 'Social feed & messaging', text: 'Integrated contacts, chats and activity feed alongside wallet transactions.' }
+        ]
+      },
+      build: {
+        heading: 'How we built it',
+        items: [
+          'Rust (Edition 2024) backend with Axum and Tokio',
+          'Typed ConnectRPC and Protobuf API contracts',
+          'PostgreSQL database with Diesel migrations',
+          'Argon2 password hashing, JWT auth and constant-time cryptography',
+          'Cross-platform Flutter client (Android & Web)'
+        ]
+      }
+    },
+
     eventra: {
       seoTitle: 'Eventra: Event Ticketing & Mobile Money Payments | DevSafe',
       seoDescription:
@@ -239,7 +233,7 @@ const details: DetailContent = {
       },
       build: {
         heading: 'How we built it',
-        items: ['SvelteKit web app', 'Rust backend', 'gRPC APIs', 'MTN and Orange Mobile Money integration']
+        items: ['Rust backend', 'gRPC APIs', 'SvelteKit web app', 'MTN and Orange Mobile Money integration']
       }
     }
   },

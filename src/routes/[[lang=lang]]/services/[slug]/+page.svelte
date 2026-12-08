@@ -2,7 +2,6 @@
   import type { Component } from 'svelte';
   import { CheckCircle2, ChevronDown } from '@lucide/svelte';
   import { page } from '$app/state';
-  import { reveal } from '$lib/actions/reveal';
   import { localizePath, sectionHref } from '$lib/config/site';
   import { t } from '$lib/data/content';
   import { servicePageJsonLd, servicePath } from '$lib/seo/schema';
@@ -10,7 +9,6 @@
   import CTABanner from '$lib/components/CTABanner.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import Seo from '$lib/components/Seo.svelte';
-  import WhatsAppButton from '$lib/components/WhatsAppButton.svelte';
   import PageHeader from '$lib/components/detail/PageHeader.svelte';
   import HeaderActions from '$lib/components/detail/HeaderActions.svelte';
   import DetailSection from '$lib/components/detail/DetailSection.svelte';
@@ -49,7 +47,7 @@
     <HeaderActions />
     <ul class="mt-7 flex flex-wrap gap-2">
       {#each item.tags as tag (tag)}
-        <li class="px-2.5 py-1 bg-ds-bg/50 border border-ds-border/60 rounded-md text-[11px] font-mono font-medium text-ds-accent tracking-wide">
+        <li class="px-2.5 py-1 bg-ds-surface border border-ds-border rounded-md text-[11px] font-mono font-medium text-ds-fg-muted">
           {tag}
         </li>
       {/each}
@@ -58,12 +56,8 @@
 
   <DetailSection heading={detail.includes.heading} surface>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {#each detail.includes.items as include, i (include.title)}
-        <li
-          class="glass-card p-5 sm:p-6 flex gap-4"
-          data-reveal
-          use:reveal={{ y: 24, duration: 600, delay: i * 80 }}
-        >
+      {#each detail.includes.items as include (include.title)}
+        <li class="card p-5 sm:p-6 flex gap-4 bg-ds-bg">
           <CheckCircle2 class="w-5 h-5 mt-0.5 text-ds-success shrink-0" aria-hidden="true" />
           <div>
             <h3 class="font-body text-base font-bold text-ds-fg">{include.title}</h3>
@@ -77,11 +71,7 @@
   <DetailSection heading={detail.process.heading}>
     <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {#each detail.process.steps as step, i (step.title)}
-        <li
-          class="relative rounded-xl border border-ds-border/60 bg-ds-surface/60 p-5 sm:p-6"
-          data-reveal
-          use:reveal={{ y: 24, duration: 600, delay: i * 100 }}
-        >
+        <li class="rounded-lg border border-ds-border bg-ds-surface p-5 sm:p-6">
           <span class="font-mono text-xs font-semibold text-ds-accent" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="mt-3 font-body text-base font-bold text-ds-fg">{step.title}</h3>
           <p class="mt-1.5 text-sm text-ds-fg-muted leading-relaxed">{step.text}</p>
@@ -94,7 +84,7 @@
     <div class="grid gap-10 {detail.stack ? 'lg:grid-cols-[3fr_2fr]' : ''}">
       <ul class="grid gap-3 sm:grid-cols-2">
         {#each detail.audience.items as who (who)}
-          <li class="flex items-start gap-3 rounded-lg border border-ds-border/50 bg-ds-bg/40 px-4 py-3.5 text-sm text-ds-fg-muted">
+          <li class="flex items-start gap-3 rounded-md border border-ds-border bg-ds-bg px-4 py-3.5 text-sm text-ds-fg-muted">
             <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ds-accent shrink-0" aria-hidden="true"></span>
             {who}
           </li>
@@ -102,10 +92,10 @@
       </ul>
       {#if detail.stack}
         <div>
-          <h3 class="text-[11px] font-mono uppercase tracking-wider text-ds-fg-subtle mb-3">{detail.stack.heading}</h3>
+          <h3 class="text-xs font-mono text-ds-fg-subtle mb-3">{detail.stack.heading}</h3>
           <ul class="flex flex-wrap gap-2">
             {#each detail.stack.items as tech (tech)}
-              <li class="px-3 py-1.5 bg-ds-elevated/70 border border-ds-border/50 rounded-md text-xs font-mono font-medium text-ds-fg-muted">
+              <li class="px-3 py-1.5 bg-ds-bg border border-ds-border rounded-md text-xs font-mono font-medium text-ds-fg-muted">
                 {tech}
               </li>
             {/each}
@@ -116,7 +106,7 @@
   </DetailSection>
 
   <DetailSection heading={ui.faqHeading}>
-    <div class="max-w-3xl divide-y divide-ds-border/50 border-y border-ds-border/50">
+    <div class="max-w-3xl divide-y divide-ds-border border-y border-ds-border">
       {#each detail.faq as faq (faq.q)}
         <details class="group py-1">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-body text-base font-semibold text-ds-fg hover:text-ds-accent transition-colors [&::-webkit-details-marker]:hidden">
@@ -136,16 +126,16 @@
         <li>
           <a
             href={localizePath(servicePath(other.slug), lang)}
-            class="glass-card group flex items-start gap-4 p-5 sm:p-6 h-full hover:-translate-y-0.5"
+            class="card group flex items-start gap-4 p-5 sm:p-6 h-full bg-ds-bg"
           >
-            <span class="w-11 h-11 rounded-xl bg-ds-elevated border border-ds-border flex items-center justify-center shrink-0">
+            <span class="w-11 h-11 rounded-lg bg-ds-surface border border-ds-border flex items-center justify-center shrink-0">
               <Icon class="w-5 h-5 text-ds-accent" />
             </span>
             <span class="flex-1">
-              <span class="block font-heading text-lg font-medium text-ds-fg group-hover:text-ds-accent transition-colors">{other.title}</span>
+              <span class="block font-heading text-lg font-semibold text-ds-fg group-hover:text-ds-accent transition-colors">{other.title}</span>
               <span class="mt-1 block text-sm text-ds-fg-muted leading-relaxed">{other.description}</span>
             </span>
-            <span class="text-ds-accent transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            <span class="text-ds-accent transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">→</span>
           </a>
         </li>
       {/each}
@@ -155,4 +145,3 @@
   <CTABanner defaultService={detail.formService} />
 </main>
 <Footer />
-<WhatsAppButton />

@@ -20,6 +20,9 @@ export default {
         'ds-success': 'rgb(var(--ds-success) / <alpha-value>)',
         'ds-warning': 'rgb(var(--ds-warning) / <alpha-value>)',
         'ds-danger': 'rgb(var(--ds-danger) / <alpha-value>)',
+        'ds-whatsapp': 'rgb(var(--ds-whatsapp) / <alpha-value>)',
+        'ds-whatsapp-hover': 'rgb(var(--ds-whatsapp-hover) / <alpha-value>)',
+        'ds-whatsapp-icon': 'rgb(var(--ds-whatsapp-icon) / <alpha-value>)',
       },
       fontFamily: {
         heading: ['IBM Plex Serif', 'Georgia', 'serif'],

@@ -1,47 +1,35 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens: "Yaoundé Dusk". A deep purple night (after railway.com) over the Cameroon
-   skyline: lilac accents, a sun-yellow second accent, and the flag kept for motifs. Values
-   are space-separated RGB channels so Tailwind opacity modifiers (bg-ds-accent/10) work.
+/* Official Rust Foundation Brand Guide palette:
+   Core: Rust Dark Blue (#1E2650) & Rust Orange (#D34516)
+   Secondary: Rust Blue (#28607F) & Rust Silver (#67737A)
+   Values are space-separated RGB channels so Tailwind opacity modifiers work.
    Every text/background pairing meets WCAG AA. */
 :root {
-  --ds-bg: 19 17 28;            /* #13111C */
-  --ds-surface: 24 22 34;       /* #181622 */
-  --ds-elevated: 31 29 44;      /* #1F1D2C */
-  --ds-border: 51 50 62;        /* #33323E */
-  --ds-fg: 247 247 248;         /* #F7F7F8 */
-  --ds-fg-muted: 186 185 199;   /* #BAB9C7 */
-  --ds-fg-subtle: 150 148 166;  /* #9694A6 */
-  --ds-accent: 191 146 236;     /* #BF92EC lilac */
-  --ds-accent-2: 246 200 95;    /* #F6C85F sun yellow */
-  --ds-primary: 85 63 131;      /* #553F83 button fill */
-  --ds-primary-hover: 107 80 163;
+  --ds-bg: 15 20 41;            /* #0F1429 deep Rust Dark Blue */
+  --ds-surface: 22 29 59;       /* #161D3B card surface */
+  --ds-elevated: 30 38 80;      /* #1E2650 exact official Rust Dark Blue */
+  --ds-border: 48 61 106;       /* #303D6A structural hairline */
+  --ds-fg: 248 250 252;         /* #F8FAFC */
+  --ds-fg-muted: 184 195 214;   /* #B8C3D6 */
+  --ds-fg-subtle: 140 154 176;  /* #8C9AB0 */
+  --ds-accent: 243 108 56;      /* #F36C38 calibrated Rust Orange (>5.9:1 on dark navy) */
+  --ds-accent-2: 91 168 209;    /* #5BA8D1 calibrated Rust Blue (>6.8:1 on dark navy) */
+  --ds-primary: 211 69 22;      /* #D34516 exact official Rust Orange */
+  --ds-primary-hover: 181 56 16;/* #B53810 */
   --ds-on-primary: 255 255 255;
-  --ds-success: 102 196 150;    /* #66C496 */
-  --ds-warning: 246 200 95;
+  --ds-success: 82 204 148;     /* #52CC94 */
+  --ds-warning: 240 180 76;     /* #F0B44C */
   --ds-danger: 248 113 113;     /* #F87171 */
-  /* Cameroon flag, for decorative motifs only (never as text colours) */
+  --ds-whatsapp: 21 128 61;     /* #15803D WCAG AA white-text contrast */
+  --ds-whatsapp-hover: 22 101 52; /* #166534 */
+  --ds-whatsapp-icon: 37 211 102; /* #25D366 */
+  /* Cameroon flag, for origin badges only */
   --cm-green: #007a5e;
   --cm-red: #ce1126;
   --cm-yellow: #fcd116;
-  --dot: rgb(255 255 255 / 0.06);
-  --pattern-alpha: 0.05;
-  --color-glass-bg: rgb(24 22 34 / 0.78);
-  /* Hero sky: night at the top, a warm glow at the horizon. */
-  --sky-top: #0d0c14;
-  --sky-mid: #231c3a;
-  --sky-low: #4a3257;
-  --star-alpha: 1;
-  /* Hero landscape (Mount Cameroon at dusk): sun, glow and three ridge layers. */
-  --ls-sun: #f6c85f;
-  --ls-glow: #f59e6b;
-  --ls-far: #3b2c56;
-  --ls-mid: #2a2140;
-  --ls-near: #1d1a2b;
-  --ls-cloud: #bf92ec;
   --font-heading: 'IBM Plex Serif', Georgia, Cambria, serif;
   --font-body: 'Inter Variable', 'Inter', -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
@@ -49,34 +37,24 @@
 }
 
 :root.light {
-  --ds-bg: 241 240 239;         /* #F1F0EF oatmeal */
-  --ds-surface: 250 250 250;
-  --ds-elevated: 232 230 228;   /* #E8E6E4 */
-  --ds-border: 216 214 220;     /* #D8D6DC */
-  --ds-fg: 28 26 40;            /* #1C1A28 */
-  --ds-fg-muted: 72 70 86;      /* #484656 */
-  --ds-fg-subtle: 96 94 110;    /* #605E6E */
-  --ds-accent: 89 73 122;       /* #59497A */
-  --ds-accent-2: 138 90 0;      /* #8A5A00 deep sun */
-  --ds-primary: 89 73 122;
-  --ds-primary-hover: 70 56 99;
+  --ds-bg: 247 248 250;         /* #F7F8FA cool paper */
+  --ds-surface: 255 255 255;    /* #FFFFFF */
+  --ds-elevated: 237 240 245;   /* #EDF0F5 */
+  --ds-border: 214 220 229;     /* #D6DCE5 */
+  --ds-fg: 30 38 80;            /* #1E2650 exact official Rust Dark Blue */
+  --ds-fg-muted: 74 87 104;     /* #4A5768 */
+  --ds-fg-subtle: 103 115 122;  /* #67737A exact official Rust Silver */
+  --ds-accent: 196 60 15;       /* #C43C0F Rust Orange (>5.5:1 on white) */
+  --ds-accent-2: 40 96 127;     /* #28607F exact official Rust Blue (>6.7:1 on white) */
+  --ds-primary: 211 69 22;      /* #D34516 exact official Rust Orange */
+  --ds-primary-hover: 181 56 16;
   --ds-on-primary: 255 255 255;
-  --ds-success: 46 108 79;      /* #2E6C4F */
-  --ds-warning: 138 90 0;
-  --ds-danger: 185 28 28;       /* #B91C1C */
-  --dot: rgb(0 0 0 / 0.07);
-  --pattern-alpha: 0.08;
-  --color-glass-bg: rgb(255 255 255 / 0.82);
-  --sky-top: #cfd6ea;
-  --sky-mid: #e7ddea;
-  --sky-low: #f3dccb;
-  --star-alpha: 0;
-  --ls-sun: #fbd87a;
-  --ls-glow: #f7b98c;
-  --ls-far: #c9c2e0;
-  --ls-mid: #aca3cf;
-  --ls-near: #8e84b8;
-  --ls-cloud: #ffffff;
+  --ds-success: 29 122 76;
+  --ds-warning: 161 98 7;
+  --ds-danger: 185 28 28;
+  --ds-whatsapp: 21 128 61;
+  --ds-whatsapp-hover: 22 101 52;
+  --ds-whatsapp-icon: 21 128 61;
   color-scheme: light;
 }
 
@@ -88,12 +66,11 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 300ms ease, color 300ms ease;
 }
 
 h1, h2 {
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 
@@ -102,62 +79,7 @@ h3, h4 {
   letter-spacing: -0.01em;
 }
 
-/* Ndop lattice: a faint diamond grid with ringed nodes, after the indigo Ndop cloth of the
-   Grassfields (and a nod to circuit nodes). Drawn on ::before so it follows the accent
-   colour; the host needs position: relative, and content above it needs a z-index. */
-.pattern-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: rgb(var(--ds-accent) / var(--pattern-alpha));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='28' cy='0' r='2'/%3E%3Ccircle cx='56' cy='28' r='2'/%3E%3Ccircle cx='28' cy='56' r='2'/%3E%3Ccircle cx='0' cy='28' r='2'/%3E%3Ccircle cx='28' cy='28' r='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 56px 56px repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='28' cy='0' r='2'/%3E%3Ccircle cx='56' cy='28' r='2'/%3E%3Ccircle cx='28' cy='56' r='2'/%3E%3Ccircle cx='0' cy='28' r='2'/%3E%3Ccircle cx='28' cy='28' r='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 56px 56px repeat;
-}
-
-/* Toghu band: a purple-dusk take on the embroidered Toghu of the North-West Grassfields,
-   with a lilac braid and green, red and yellow stitches. Frames the page: under the navbar and above the footer. */
-.toghu-band {
-  height: 14px;
-  background: #13111C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='14'%3E%3Cg fill='%23A667E4' fill-opacity='.6'%3E%3Crect width='54' height='1.5'/%3E%3Crect y='12.5' width='54' height='1.5'/%3E%3C/g%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cpath d='M0 7Q4.5 2.5 9 7T18 7T27 7T36 7T45 7T54 7' stroke='%23BF92EC'/%3E%3Cpath d='M0 7Q4.5 11.5 9 7T18 7T27 7T36 7T45 7T54 7' stroke='%23A667E4' stroke-opacity='.8'/%3E%3C/g%3E%3Ccircle cx='9' cy='7' r='1.6' fill='%2318A36F'/%3E%3Ccircle cx='27' cy='7' r='1.6' fill='%23E0303F'/%3E%3Ccircle cx='45' cy='7' r='1.6' fill='%23FCD116'/%3E%3C/svg%3E") 0 0 / 54px 14px repeat-x;
-}
-
-/* Slimmer band under the navbar; picks up the page background so it also works in light mode. */
-.toghu-band--nav {
-  height: 10px;
-  background-color: rgb(var(--ds-bg));
-  background-size: auto 10px;
-}
-
-/* Section heading rule: a lilac line ending in a small green | red | yellow tick. Where
-   scroll-driven animations are supported it draws itself in as the heading scrolls up. */
-.cm-rule {
-  display: block;
-  width: 80px;
-  height: 3px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg,
-    rgb(var(--ds-accent)) 0 56px, transparent 56px 61px,
-    var(--cm-green) 61px 67px, var(--cm-red) 67px 74px, var(--cm-yellow) 74px);
-  transform-origin: left center;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .cm-rule {
-      animation: cm-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 30%;
-    }
-  }
-}
-
-@keyframes cm-draw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-/* Tiny Cameroon flag (green | red with a yellow star | yellow) for badges. */
+/* Tiny Cameroon flag (green | red with a yellow star | yellow) for origin badges. */
 .cm-flag {
   display: inline-block;
   flex-shrink: 0;
@@ -170,163 +92,36 @@ h3, h4 {
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
 }
 
-/* Glassmorphism card utility */
+/* Crisp surface card */
+.card,
 .glass-card {
-  background: var(--color-glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgb(var(--ds-border) / 0.6);
-  border-radius: 10px;
-  transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease, transform 300ms ease;
+  background: rgb(var(--ds-surface));
+  border: 1px solid rgb(var(--ds-border));
+  border-radius: 8px;
+  transition: border-color 150ms ease;
 }
 
+.card:hover,
 .glass-card:hover {
-  border-color: rgb(var(--ds-accent) / 0.4);
-  box-shadow: 0 0 24px rgb(var(--ds-accent) / 0.12);
+  border-color: rgb(var(--ds-accent) / 0.5);
 }
 
-/* Eyebrow label: numbered mono caps with a small glowing lilac dot. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgb(var(--ds-accent));
+/* Fine surface grain echoing rustfoundation.org without background photography */
+.ds-grain {
+  position: relative;
 }
 
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 9999px;
-  background: rgb(var(--ds-accent));
-  box-shadow: 0 0 12px rgb(var(--ds-accent) / 0.8);
-}
-
-/* Dot grid, as inside railway.com's canvas. */
-.dot-grid {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-/* Hero sky: dusk gradient with two layers of twinkling stars (hidden in light mode). */
-.sky {
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 38%, var(--sky-low) 70%, var(--sky-low) 100%);
-}
-
-.sky::before,
-.sky::after {
+.ds-grain::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: var(--star-alpha);
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 27% 42%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 41% 12%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 58% 30%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 73% 8%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 86% 36%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 94% 16%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 5% 52%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 66% 55%, #fff 50%, transparent 51%);
-  background-size: 420px 420px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 75%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 75%);
+  z-index: 0;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
-.sky::after {
-  background-size: 260px 260px;
-  background-position: 130px 70px;
-  animation: twinkle 5s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: calc(var(--star-alpha) * 0.15); }
-  to { opacity: calc(var(--star-alpha) * 0.9); }
-}
-
-/* Infinite marquee: the track holds the list twice and slides by half its width. */
-.marquee {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sky::after,
-  .marquee-track {
-    animation: none;
-  }
-}
-
-/* Section divider: glowing lilac node + a lilac line fading out. */
-.ds-divider {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.ds-divider::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  background: rgb(var(--ds-accent));
-  box-shadow: 0 0 18px rgb(var(--ds-accent) / 0.8);
-}
-
-.ds-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgb(var(--ds-accent)) 0%, transparent 95%);
-  opacity: 0.5;
-}
-
-/* Scroll reveal (see $lib/actions/reveal.ts). Scoped to html.js so content stays visible
-   to crawlers and no-JS visitors. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(var(--reveal-y, 20px));
-  transition:
-    opacity var(--reveal-duration, 600ms) ease-out var(--reveal-delay, 0ms),
-    transform var(--reveal-duration, 600ms) cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0ms);
-}
-
-.js [data-reveal].revealed {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+:root.light .ds-grain::before {
+  opacity: 0.024;
 }

@@ -1,13 +1,15 @@
 import type { Component } from 'svelte';
-import { Code2, ShieldCheck, Palette, Lock, MapPin, Rocket, Mail, Globe, Trophy, Award, Tv, BriefcaseBusiness, FileLock } from '@lucide/svelte';
+import { Code2, ShieldCheck, Mail, Globe } from '@lucide/svelte';
 import founderImg from '$lib/assets/Founder.jpg';
 import backendImg from '$lib/assets/Backend.jpg';
+import cybersecurityImg from '$lib/assets/Cybersecurity.jpg';
+import sendeurScreen from '$lib/assets/screens/sendeur-home.webp';
 import eventraScreen from '$lib/assets/screens/eventra-home.webp';
 import bookbridgeScreen from '$lib/assets/screens/bookbridge-home.webp';
 import type { Lang } from '$lib/config/site';
 import { bookbridgePlayUrl, googlePlayBadge } from './store';
 import details from './details/en';
-import type { ProjectSection, ServiceItem, ServiceOption } from './types';
+import type { ProjectSection, ServiceItem, ServiceOption, TeamMember } from './types';
 
 // English is the source of truth: `SiteContent` is inferred from this object and every
 // other language must match it exactly (see fr.ts), so a missing translation fails `npm run check`.
@@ -18,20 +20,21 @@ const en = {
   },
 
   seo: {
-    title: 'Cybersecurity & Secure Software in Cameroon | DevSafe',
+    title: 'Cybersecurity & Rust Software Development in Cameroon | DevSafe',
     description:
-      'Penetration testing, security audits and secure web & Flutter apps from Yaoundé. Makers of BookBridge. Book a free consultation with DevSafe.',
+      'A two-lane engineering agency in Yaoundé: penetration testing & security audits, and Rust backends with SvelteKit & Flutter apps. Makers of BookBridge.',
     keywords: [
       'Cybersecurity agency Cameroon',
-      'Secure software development',
       'Penetration testing Yaoundé',
-      'Security audit Cameroon',
-      'SvelteKit Rust developers',
-      'Flutter app development Cameroon',
+      'Rust software agency Cameroon',
+      'Rust Axum ConnectRPC',
+      'PostgreSQL RLS',
+      'SvelteKit Flutter development Cameroon',
+      'SENDEUR payments app',
       'BookBridge app',
       'Eventra ticketing platform'
     ],
-    ogImageAlt: 'DevSafe: secure software and cybersecurity in Cameroon'
+    ogImageAlt: 'DevSafe: Cybersecurity and Software Development, built with Rust in Cameroon'
   },
 
   ui: {
@@ -43,7 +46,6 @@ const en = {
       hreflang: 'fr' as Lang,
       label: 'FR — Voir le site en français'
     },
-    specialty: 'Our specialty',
     portraitAlt: (name: string, role: string) => `Portrait of ${name}, ${role} at DevSafe`,
     profileLabel: (name: string, network: string) => `${name} on ${network} (opens in a new tab)`
   },
@@ -51,10 +53,22 @@ const en = {
   whatsapp: {
     label: 'Chat on WhatsApp',
     short: 'WhatsApp',
-    prompt: 'Prefer to chat? Message us on WhatsApp',
     ariaLabel: 'Chat with DevSafe on WhatsApp (opens in a new tab)',
-    newTab: '(opens in a new tab)',
-    message: 'Hello DevSafe, I would like to discuss a project.'
+    message: 'Hello DevSafe, I would like to discuss a project.',
+    badge: 'Fastest way to reach us',
+    helper: 'or send a written brief',
+    cardTitle: 'Talk to us on WhatsApp',
+    cardSubtitle: 'Quickest way to discuss scope, timeline, or a security audit—no long form needed.',
+    quickTopics: [
+      {
+        label: 'Security audit',
+        message: 'Hello DevSafe, I would like to discuss a cybersecurity audit or pen-test.'
+      },
+      {
+        label: 'Rust / Web / App build',
+        message: 'Hello DevSafe, I have a software project (Rust / web / mobile) I would like to discuss.'
+      }
+    ]
   },
 
   navigation: {
@@ -64,192 +78,122 @@ const en = {
     },
     links: [
       { name: 'Services', href: '#services' },
-      { name: 'About', href: '#about' },
-      { name: 'Client Work', href: '#work' },
-      { name: 'Products', href: '#products' },
+      { name: 'Work', href: '#work' },
       { name: 'Team', href: '#team' },
       { name: 'Contact', href: '#contact' }
     ],
     actions: {
-      ghost: { text: 'Our Products', href: '#products' },
-      primary: { text: 'Get in Touch', href: '#contact' }
+      primary: { text: 'Contact', href: '#contact' }
     }
   },
 
   hero: {
-    badge: 'Software & Cybersecurity Agency · Yaoundé, Cameroon',
-    headline: {
-      before: '',
-      highlight: 'Secure software',
-      after: ' and cybersecurity, built in Cameroon.'
-    },
+    badge: 'Yaoundé, Cameroon · Rust enthusiasts',
+    headline: 'Cybersecurity and software development, built with Rust.',
     subheadline:
-      'Security audits, penetration testing and secure web & mobile apps for businesses, schools and institutions, from the award-winning team behind BookBridge.',
+      'A two-lane engineering agency in Yaoundé: penetration testing and security audits on one side, Rust backends and web & Flutter apps on the other.',
     cta: {
-      primary: { text: 'Book a Free Consultation →', href: '#contact' },
-      secondary: { text: 'See Our Work', href: '#work' }
+      primary: { text: 'Start a project', href: '#contact' },
+      secondary: { text: 'See our work', href: '#work' }
     },
-    demo: {
-      windowTitle: 'devsafe / your-project',
-      label: 'Animated overview of how DevSafe runs a project: audit, build, ship, protect',
-      tabsLabel: 'Project stages',
-      live: 'Live',
-      secure: 'secure',
-      play: 'Play the animation',
-      pause: 'Pause the animation',
-      stackLabel: 'Our stack',
-      stages: [
-        {
-          id: 'audit',
-          tab: 'Audit',
-          command: 'devsafe audit ./your-app',
-          lines: ['Authentication & access control', 'Data protection & encryption', 'API & input validation', 'Server & hosting configuration'],
-          result: 'Plain-language report + prioritised fix plan'
-        },
-        {
-          id: 'build',
-          tab: 'Build',
-          command: 'devsafe build --secure',
-          lines: ['Website', 'Mobile app', 'API', 'Database'],
-          result: 'Security designed in from day one'
-        },
-        {
-          id: 'ship',
-          tab: 'Ship',
-          command: 'devsafe ship',
-          lines: ['Build', 'Security review', 'Deploy'],
-          result: 'Checked for vulnerabilities before handover'
-        },
-        {
-          id: 'protect',
-          tab: 'Protect',
-          command: 'devsafe protect',
-          lines: ['Encrypted data', 'Least-privilege access', 'Protected secrets', 'Confidential by default (NDA)'],
-          result: 'We protect your business the way we protect your data'
-        }
-      ]
-    }
-  },
-
-  trustStrip: {
-    heading: 'Proof, not promises',
+    ferrisAlt: 'Ferris, the Rust programming language mascot',
+    gearAlt: 'Rust programming language gear',
     proof: [
-      { icon: Trophy as unknown as Component, title: '3rd place, ICT for Africa Summit', text: 'Tech Innovation Challenge: 250,000 FCFA to develop BookBridge' },
-      { icon: Award as unknown as Component, title: 'Top 5 at PROMOTE 2026', text: 'BookBridge selected among the top projects' },
-      { icon: Tv as unknown as Component, title: 'Featured on CRTV', text: 'BookBridge covered on the national news' },
-      { icon: BriefcaseBusiness as unknown as Component, title: '4 active clients', text: 'Eventra, plus 3 more under NDA' }
+      '3rd place · ICT for Africa Summit',
+      'Top 5 · PROMOTE 2026',
+      'Featured on CRTV',
+      '4 active clients (2 public, 2 NDA)'
     ]
   },
 
   services: {
-    eyebrow: '01 / Services',
-    heading: 'Agency Services',
-    subtitle: 'Secure software and security testing, from the team that ships its own products.',
+    heading: 'Two lanes. One engineering standard.',
+    subtitle: 'We test systems like attackers and build backends in Rust.',
     items: [
       {
         slug: 'cybersecurity',
         icon: ShieldCheck as unknown as Component,
-        title: 'Cybersecurity Services',
+        title: 'Cybersecurity',
         description:
-          'We test your systems the way an attacker would, then hand you a plain-language report and a prioritised plan to fix what matters first.',
-        tags: ['Penetration Testing', 'Security Audits', 'Vulnerability Assessment', 'Data Protection'],
-        accentColor: '#A667E4',
-        featured: true,
-        visual: {
-          type: 'checklist',
-          heading: 'What an audit covers',
-          items: [
-            'Authentication & access control',
-            'Data protection & encryption',
-            'API & input validation',
-            'Server & hosting configuration',
-            'Prioritised fix plan'
-          ]
-        }
+          'We test your applications and infrastructure like an attacker, then hand you a clear report and a prioritised fix plan.',
+        points: [
+          'Penetration testing & vulnerability assessment',
+          'IDOR, authentication & JWT access-control audits',
+          'API input validation & server hardening',
+          'Plain-language report + prioritised remediation plan'
+        ],
+        tags: ['Pen-testing', 'Security Audits', 'Hardening', 'NDA']
       },
       {
         slug: 'software-development',
         icon: Code2 as unknown as Component,
         title: 'Software Development',
-        description: 'Websites, mobile apps and web platforms: fast, easy to manage and security-reviewed before launch.',
-        tags: ['Websites', 'Mobile Apps', 'Web Platforms'],
-        accentColor: '#F6C85F',
-        visual: { type: 'pipeline', steps: ['build', 'security review', 'deploy'] }
-      },
-      {
-        slug: 'design-branding',
-        icon: Palette as unknown as Component,
-        title: 'Design & Branding',
-        description: 'Logos, interfaces and brand identities that make your institution look professional.',
-        tags: ['Logo Design', 'UI/UX', 'Brand Identity'],
-        accentColor: '#5B8DEF',
-        visual: { type: 'palette', swatches: ['#13111C', '#553F83', '#A667E4', '#F6C85F', '#CE1126'] }
+        description:
+          'Production backends written in Rust, paired with fast SvelteKit web platforms and low-bandwidth Flutter Android apps.',
+        points: [
+          'Rust backends with Axum, Tokio & Diesel',
+          'Typed ConnectRPC, gRPC & Protobuf APIs',
+          'PostgreSQL with Row-Level Security',
+          'SvelteKit web apps, Flutter Android & Mobile Money'
+        ],
+        tags: ['Rust', 'Axum', 'ConnectRPC', 'PostgreSQL RLS', 'SvelteKit', 'Flutter']
       }
     ] as ServiceItem[]
   },
 
-  whyDevSafe: {
-    eyebrow: '02 / Why us',
-    heading: 'Why Clients Trust DevSafe',
-    videoCaption:
-      'In the background: Verla Berinyuy Ndey, our founder, leading a Git & GitHub workshop as GDG on Campus Lead Organizer at ICT University.',
-    items: [
-      {
-        icon: Lock as unknown as Component,
-        title: 'Security-First',
-        description: 'Everything we build is checked for vulnerabilities before handover.'
-      },
-      {
-        icon: FileLock as unknown as Component,
-        title: 'Confidential by Default',
-        description: 'Most of our clients work with us under NDA. We protect your business the way we protect your data.'
-      },
-      {
-        icon: MapPin as unknown as Component,
-        title: 'Local & Affordable',
-        description: 'A Yaoundé team with pricing built for local institutions, not multinational budgets.'
-      },
-      {
-        icon: Rocket as unknown as Component,
-        title: 'Product Builders',
-        description: 'We launch and run our own award-winning product, so we know what it takes to keep software alive.'
-      }
-    ]
+  workSection: {
+    heading: 'Selected Work',
+    subtitle: 'Client systems and our own product—built and shipped in Yaoundé.'
   },
 
   clientWork: {
-    eyebrow: '03 / Agency work',
     heading: 'Client Work',
-    subtitle: 'Four active client projects. Here is the one we can show.',
+    subtitle: 'Four active client projects. Here are the two we can show.',
     projects: [
+      {
+        slug: 'sendeur',
+        title: 'SENDEUR',
+        tagline: 'Social payments, digital wallet & merchant app',
+        description:
+          'Digital wallet and social payments platform with QR scan-to-pay, P2P transfers, Mobile Money top-ups and withdrawals, merchant acceptance, bill pay, tiered KYC verification and chat—backed by a Rust Axum + ConnectRPC engine.',
+        statusBadge: 'Active build',
+        isLive: false,
+        tags: ['Rust', 'Axum', 'ConnectRPC', 'Flutter', 'Mobile Money'],
+        screenshot: {
+          src: sendeurScreen,
+          alt: 'SENDEUR mobile wallet screen showing Scan, Pay / Receive, Send and Top up actions, masked balance with Level 0 KYC badge, Mobile Money and merchant services, and Chats/Feed/Wallet navigation',
+          width: 460,
+          height: 1024,
+          caption: 'SENDEUR · Flutter wallet app'
+        }
+      },
       {
         slug: 'eventra',
         title: 'Eventra',
         tagline: 'Event ticketing & payments platform',
         description:
-          'Event platform for organisers in Cameroon: secure QR tickets, paid voting contests and service bookings, with MTN and Orange Mobile Money payouts.',
+          'Event platform for organisers in Cameroon: secure QR tickets, paid voting contests and service bookings, backed by Rust gRPC services with MTN and Orange Mobile Money payouts.',
         statusBadge: 'Live',
         isLive: true,
-        tags: ['SvelteKit', 'Rust', 'gRPC', 'Mobile Money'],
+        tags: ['Rust', 'gRPC', 'SvelteKit', 'Mobile Money'],
         screenshot: {
           src: eventraScreen,
-          alt: 'Eventra home screen on mobile: "Transform your events into power", with buttons to create an event or become a partner',
-          width: 540,
-          height: 1000,
-          caption: 'Eventra · live web app on mobile'
+          alt: 'Eventra web platform home screen: "Transform your events into power", with Create an event, Become a Partner and View events buttons, and stats showing 200+ events organized, 50k+ votes processed and 98% satisfaction',
+          width: 1024,
+          height: 677,
+          caption: 'Eventra · live web platform'
         }
       }
     ],
     confidential: {
-      count: '+3',
-      title: 'Active client projects under NDA',
-      text: 'We keep client work confidential. Ask us about relevant experience during your free consultation.',
-      link: { text: 'Book a consultation →', href: '#contact' }
+      count: '+2',
+      title: 'active client projects under NDA',
+      text: 'Ask about relevant work during your call.',
+      link: { text: 'Start a project', href: '#contact' }
     }
   } as ProjectSection,
 
   products: {
-    eyebrow: '04 / Owned by DevSafe',
     heading: 'Our Products',
     subtitle: 'Products we design, build, own, and operate ourselves.',
     projects: [
@@ -258,7 +202,7 @@ const en = {
         title: 'BookBridge',
         tagline: 'Peer-to-peer textbook marketplace',
         description:
-          'Students find, buy and sell textbooks nearby, with escrow-protected payments and seller ratings.',
+          'Students find, buy and sell textbooks nearby, with escrow-protected Mobile Money payments and seller ratings.',
         highlights: ['3rd place · ICT for Africa Summit', 'Top 5 · PROMOTE 2026', 'Featured on CRTV'],
         statusBadge: 'Live on Google Play',
         isLive: true,
@@ -276,24 +220,18 @@ const en = {
   } as ProjectSection,
 
   team: {
-    eyebrow: '05 / Founders',
     heading: 'The Team Behind DevSafe',
-    subtitle: 'Two engineers from Yaoundé who build, secure and ship.',
-    photoAlt: 'DevSafe founders Verla Berinyuy Ndey and Engon Ken Morel',
+    subtitle: 'Three people in Yaoundé: a lead for software, a lead for cybersecurity, and a founder who works across both.',
+    certificationsLabel: 'Certifications',
     members: [
       {
         name: 'Verla Berinyuy Ndey',
         role: 'Founder & CEO',
-        description: 'Cybersecurity builder and product lead. Leads DevSafe’s security audits and designs apps for real African problems.',
-        highlights: [
-          'Led BookBridge to 3rd place at the ICT for Africa Summit and onto CRTV national news',
-          'MTN YaMo Pitch Season 4 regional finalist, ranked #27 of 400+',
-          'GDG on Campus Lead at The ICT University; founder of DCT Lab'
-        ],
+        isFounder: true,
+        description:
+          'Cybersecurity and software builder. Sets DevSafe’s direction and product strategy, and works hands-on in both lanes.',
         initials: 'VB',
-        bg: '#1D4ED8',
-        borderCyan: false,
-        tags: ['Flutter', 'SvelteKit', 'Rust', 'Pen-testing'],
+        tags: ['Rust', 'Pen-testing', 'Flutter', 'SvelteKit'],
         image: founderImg,
         profiles: {
           linkedin: 'https://www.linkedin.com/in/verla-berinyuy-ndey-15b1262a5/',
@@ -303,91 +241,87 @@ const en = {
       {
         name: 'Engon Ken Morel',
         role: 'Co-Founder & CTO',
-        description: 'Systems architect behind DevSafe’s backends: fast Rust services, secure databases and typed APIs.',
-        highlights: [
-          'Built BookBridge’s automated multi-party mobile payment pipeline',
-          'Hardens backends against IDOR and broken auth with layered JWT access control',
-          'PostgreSQL with Row-Level Security, ConnectRPC and Protobuf'
-        ],
+        isFounder: true,
+        description:
+          'Systems architect behind DevSafe’s Rust backends, PostgreSQL Row-Level Security, ConnectRPC/Protobuf APIs, and BookBridge’s multi-party payment pipeline.',
         initials: 'KM',
-        bg: '#131C31',
-        borderCyan: true,
-        tags: ['Rust', 'PostgreSQL', 'ConnectRPC', 'FastAPI'],
+        tags: ['Rust', 'PostgreSQL', 'ConnectRPC', 'Protobuf'],
         image: backendImg,
         profiles: {
           linkedin: 'https://www.linkedin.com/in/engon-morel-8ba00a296/',
           github: 'https://github.com/ken-morel'
         }
+      },
+      {
+        name: 'Bryan Besong',
+        role: 'Cybersecurity Lead',
+        isFounder: false,
+        description:
+          'BSc in Cybersecurity. Leads security reviews across DevSafe’s products and client projects. Works across red team and blue team methods, with hands-on practice in Burp Suite, Nmap and Wireshark on Hack The Box and TryHackMe.',
+        certifications: 'CDSA, CJCA',
+        initials: 'BB',
+        tags: ['Pen-testing', 'Blue Team', 'Burp Suite'],
+        image: cybersecurityImg,
+        profiles: {
+          linkedin: 'https://www.linkedin.com/in/bryan-besong-495b88339/',
+          medium: 'https://medium.com/@tanyibesong.bryanmaurice'
+        }
       }
-    ]
+    ] as TeamMember[]
   },
 
   ctaBanner: {
-    badge: 'Free consultation',
-    heading: 'Ready to Take Your Institution Digital?',
-    subtext: "Tell us what you need. We'll reply within 24 hours with a clear plan and a free security pre-audit.",
-    benefits: ['Free cybersecurity pre-audit', 'Custom architecture diagram', 'Written proposal within 24 hours'],
+    heading: 'Start a conversation',
+    subtext:
+      'Tell us what you are building or auditing. We reply within 24 hours with a clear plan, and mutual NDA is available from the first call.',
     action: {
-      text: 'Request a Free Consultation',
-      href: 'mailto:contact@devsafe.cm?subject=DevSafe Project Quote Inquiry'
+      text: 'contact@devsafe.cm',
+      href: 'mailto:contact@devsafe.cm?subject=DevSafe Project Inquiry'
     },
+    formHeading: 'Prefer a written brief?',
     form: {
-      name: { label: 'Your name', placeholder: 'E.g. Verla B.' },
-      email: { label: 'Email address', placeholder: 'E.g. contact@devsafe.cm' },
+      name: { label: 'Your name', placeholder: 'Verla B.' },
+      email: { label: 'Email address', placeholder: 'you@company.com' },
       service: {
-        label: 'Service you need',
+        label: 'Lane',
         options: [
-          { value: 'software', label: 'Software development' },
           { value: 'security', label: 'Cybersecurity audit' },
-          { value: 'branding', label: 'UI/UX & brand design' },
-          { value: 'general', label: 'General digital assessment' }
+          { value: 'software', label: 'Software development (Rust / Web / Mobile)' },
+          { value: 'general', label: 'General inquiry' }
         ] as { value: ServiceOption; label: string }[]
       },
-      message: { label: 'Project details', placeholder: 'Briefly describe your goals...' },
-      submit: 'Send consultation request',
-      submitting: 'Sending securely...',
+      message: { label: 'Project details', placeholder: 'Briefly describe what you need...' },
+      submit: 'Send message',
+      submitting: 'Sending...',
       errorPrefix: 'Error:',
       errorFailed: 'Submission failed. Please try again.',
-      errorNetwork: 'Network error. Please check your connection or email us directly.',
-      altContact: 'Prefer email?'
+      errorNetwork: 'Network error. Reach us directly on WhatsApp or email us.'
     },
     success: {
-      heading: 'Request received',
+      heading: 'Message received',
       thanks: 'Thank you,',
-      sent: 'Your consultation details have been sent. We will contact you at',
+      sent: 'We will reply to',
       within: 'within 24 hours.',
-      again: '← Send another message'
+      again: 'Send another message'
     }
   },
 
   details,
 
   footer: {
-    tagline: 'Build. Secure. Protect.',
-    description: 'A software and cybersecurity agency in Cameroon that also builds its own products.',
-    quickLinks: {
-      heading: 'Navigation',
-      links: [
-        { name: 'Services', href: '#services' },
-        { name: 'About', href: '#about' },
-        { name: 'Client Work', href: '#work' },
-        { name: 'Products', href: '#products' },
-        { name: 'Team', href: '#team' },
-        { name: 'Contact', href: '#contact' }
-      ]
-    },
+    tagline: 'Cybersecurity & Rust engineering, built in Yaoundé.',
+    linksHeading: 'Pages',
+    contactHeading: 'Contact',
     contact: {
-      heading: 'Get In Touch',
       email: { text: 'contact@devsafe.cm', icon: Mail as unknown as Component },
       website: { text: 'devsafe.cm', icon: Globe as unknown as Component },
       whatsapp: { text: '+237 680 001 677' },
-      linkedin: { text: 'DevSafe on LinkedIn' },
-      github: { text: 'github.com/Dev-Safe' }
+      linkedin: { text: 'LinkedIn' },
+      github: { text: 'GitHub' }
     },
     bottom: {
-      copyright: `© ${new Date().getFullYear()} DevSafe. All rights reserved.`,
-      domain: 'devsafe.cm',
-      pride: 'Proudly built in Yaoundé, Cameroon, for Africa.',
+      copyright: `© ${new Date().getFullYear()} DevSafe`,
+      pride: 'Yaoundé, Cameroon',
       trademark: 'Google Play and the Google Play logo are trademarks of Google LLC.'
     }
   }

@@ -1,12 +1,7 @@
 import type { Component } from 'svelte';
 
-export type ServiceVisual =
-  | { type: 'checklist'; heading: string; items: string[] }
-  | { type: 'pipeline'; steps: string[] }
-  | { type: 'palette'; swatches: string[] };
-
-export type ServiceSlug = 'cybersecurity' | 'software-development' | 'design-branding';
-export type ProjectSlug = 'bookbridge' | 'eventra';
+export type ServiceSlug = 'cybersecurity' | 'software-development';
+export type ProjectSlug = 'bookbridge' | 'sendeur' | 'eventra';
 
 export type ServiceItem = {
   /** URL segment of the service page (`/services/{slug}`); identical in every language. */
@@ -14,10 +9,8 @@ export type ServiceItem = {
   icon: Component;
   title: string;
   description: string;
+  points: string[];
   tags: string[];
-  accentColor: string;
-  featured?: boolean;
-  visual: ServiceVisual;
 };
 
 export type Screenshot = {
@@ -53,7 +46,6 @@ export type Project = {
 };
 
 export type ProjectSection = {
-  eyebrow: string;
   heading: string;
   subtitle: string;
   projects: Project[];
@@ -61,7 +53,23 @@ export type ProjectSection = {
   confidential?: { count: string; title: string; text: string; link: { text: string; href: string } };
 };
 
-export type ServiceOption = 'software' | 'security' | 'branding' | 'general';
+export type ServiceOption = 'security' | 'software' | 'general';
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  isFounder?: boolean;
+  description: string;
+  certifications?: string;
+  initials: string;
+  tags: string[];
+  image?: string;
+  profiles: {
+    linkedin: string;
+    github?: string;
+    medium?: string;
+  };
+};
 
 export type TitledText = { title: string; text: string };
 export type FaqItem = { q: string; a: string };

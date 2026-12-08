@@ -5,7 +5,6 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import CTABanner from '$lib/components/CTABanner.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import WhatsAppButton from '$lib/components/WhatsAppButton.svelte';
   import PageHeader from '$lib/components/detail/PageHeader.svelte';
 
   const c = $derived(t());
@@ -30,7 +29,7 @@
   >
     <a
       href={c.meta.home}
-      class="inline-flex items-center justify-center bg-ds-primary text-ds-on-primary px-6 py-3 text-[15px] rounded-lg font-medium hover:bg-ds-primary-hover active:scale-[0.98] transition-all duration-200 shadow-[0_8px_30px_-6px_rgb(var(--ds-primary)/0.7)]"
+      class="inline-flex items-center justify-center bg-ds-primary text-ds-on-primary px-6 py-3 text-[15px] rounded-md font-semibold hover:bg-ds-primary-hover transition-colors"
     >
       ← {copy.backHome}
     </a>
@@ -38,4 +37,3 @@
   <CTABanner />
 </main>
 <Footer />
-<WhatsAppButton />

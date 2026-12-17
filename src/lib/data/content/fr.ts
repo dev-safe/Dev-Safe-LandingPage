@@ -19,7 +19,7 @@ const fr: SiteContent = {
   seo: {
     title: 'Cybersécurité & développement logiciel en Rust au Cameroun | DevSafe',
     description:
-      'Une agence d’ingénierie à deux métiers à Yaoundé\u00A0: tests d’intrusion & audits de sécurité, et backends Rust avec SvelteKit & Flutter. Créateurs de BookBridge.',
+      'Une agence d’ingénierie à deux métiers à Yaoundé\u00A0: revues de sécurité applicative & tests d’intrusion autorisés, backends Rust, SvelteKit, Flutter & maintenance.',
     keywords: [
       'Agence de cybersécurité Cameroun',
       'Test d’intrusion Yaoundé',
@@ -55,15 +55,19 @@ const fr: SiteContent = {
     badge: 'Le plus rapide pour nous joindre',
     helper: 'ou envoyer un brief écrit',
     cardTitle: 'Écrivez-nous sur WhatsApp',
-    cardSubtitle: 'Le moyen le plus simple pour parler de votre besoin, délai ou audit—sans formulaire.',
+    cardSubtitle: 'Le moyen le plus simple pour parler de votre besoin, délai ou revue sécurité—sans formulaire.',
     quickTopics: [
       {
-        label: 'Audit cybersécurité',
-        message: 'Bonjour DevSafe, j’aimerais discuter d’un audit de cybersécurité ou test d’intrusion.'
+        label: 'Revue AppSec',
+        message: 'Bonjour DevSafe, j’aimerais discuter d’une revue de sécurité applicative ou d’un test d’intrusion autorisé.'
       },
       {
         label: 'Projet Rust / Web / App',
         message: 'Bonjour DevSafe, j’ai un projet logiciel (Rust / web / mobile) dont j’aimerais discuter.'
+      },
+      {
+        label: 'Forfait maintenance',
+        message: 'Bonjour DevSafe, j’aimerais discuter d’un forfait mensuel de maintenance et sécurité pour notre plateforme.'
       }
     ]
   },
@@ -88,7 +92,7 @@ const fr: SiteContent = {
     badge: 'Yaoundé, Cameroun · Passionnés de Rust',
     headline: 'Cybersécurité et développement logiciel, bâtis en Rust.',
     subheadline:
-      'Une agence d’ingénierie à deux métiers à Yaoundé\u00A0: tests d’intrusion et audits de sécurité d’un côté, backends Rust et applications web & Flutter de l’autre.',
+      'Une agence d’ingénierie à deux métiers à Yaoundé\u00A0: revues de sécurité applicative et tests d’intrusion autorisés d’un côté, backends Rust, web & Flutter et forfaits de maintenance de l’autre.',
     cta: {
       primary: { text: 'Démarrer un projet', href: '#contact' },
       secondary: { text: 'Voir nos réalisations', href: '#work' }
@@ -112,26 +116,26 @@ const fr: SiteContent = {
         icon: ShieldCheck as unknown as Component,
         title: 'Cybersécurité',
         description:
-          'Nous testons vos applications et infrastructures comme un attaquant, puis vous remettons un rapport clair et un plan de correction priorisé.',
+          'Nous testons vos applications et infrastructures comme un attaquant sous autorisation écrite, puis vous remettons un rapport clair et un plan de correction priorisé.',
         points: [
-          'Tests d’intrusion & évaluation des vulnérabilités',
-          'Audits IDOR, authentification & contrôle d’accès JWT',
+          'Tests d’intrusion autorisés & revues AppSec (cadre écrit)',
+          'Tests IDOR, authentification & contrôle d’accès JWT',
           'Validation des API & durcissement serveur',
           'Rapport en langage clair + plan de remédiation priorisé'
         ],
-        tags: ['Tests d’intrusion', 'Audits de sécurité', 'Durcissement', 'NDA']
+        tags: ['Tests d’intrusion', 'Revues AppSec', 'Durcissement', 'NDA']
       },
       {
         slug: 'software-development',
         icon: Code2 as unknown as Component,
         title: 'Développement logiciel',
         description:
-          'Des backends de production écrits en Rust, associés à des plateformes web SvelteKit rapides et des applications Android Flutter sobres en données.',
+          'Des backends de production écrits en Rust, associés à des plateformes web SvelteKit rapides, des apps Android Flutter sobres en données et des forfaits mensuels.',
         points: [
           'Backends Rust avec Axum, Tokio & Diesel',
           'API typées ConnectRPC, gRPC & Protobuf',
           'PostgreSQL avec Row-Level Security',
-          'Web SvelteKit, Flutter Android & Mobile Money'
+          'SvelteKit, Flutter, Mobile Money & forfaits mensuels'
         ],
         tags: ['Rust', 'Axum', 'ConnectRPC', 'PostgreSQL RLS', 'SvelteKit', 'Flutter']
       }
@@ -270,7 +274,7 @@ const fr: SiteContent = {
   ctaBanner: {
     heading: 'Parlons de votre projet',
     subtext:
-      'Expliquez-nous ce que vous bâtissez ou auditez. Nous répondons sous 24\u00A0heures avec un plan clair, et un NDA mutuel est possible dès le premier échange.',
+      'Expliquez-nous ce que vous bâtissez, sécurisez ou maintenez. Nous répondons sous 24\u00A0heures avec un périmètre écrit et chiffré, et un NDA mutuel dès le premier échange.',
     action: {
       text: 'contact@devsafe.cm',
       href: 'mailto:contact@devsafe.cm?subject=Demande de projet DevSafe'
@@ -282,8 +286,9 @@ const fr: SiteContent = {
       service: {
         label: 'Domaine',
         options: [
-          { value: 'security', label: 'Audit de cybersécurité' },
+          { value: 'security', label: 'Revue de sécurité applicative / test d’intrusion' },
           { value: 'software', label: 'Développement logiciel (Rust / Web / Mobile)' },
+          { value: 'care', label: 'Forfait mensuel maintenance & sécurité' },
           { value: 'general', label: 'Demande générale' }
         ]
       },

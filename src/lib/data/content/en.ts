@@ -22,7 +22,7 @@ const en = {
   seo: {
     title: 'Cybersecurity & Rust Software Development in Cameroon | DevSafe',
     description:
-      'A two-lane engineering agency in Yaoundé: penetration testing & security audits, and Rust backends with SvelteKit & Flutter apps. Makers of BookBridge.',
+      'A two-lane engineering agency in Yaoundé: application security reviews & authorised penetration testing, and Rust backends with SvelteKit, Flutter apps & care plans.',
     keywords: [
       'Cybersecurity agency Cameroon',
       'Penetration testing Yaoundé',
@@ -58,15 +58,19 @@ const en = {
     badge: 'Fastest way to reach us',
     helper: 'or send a written brief',
     cardTitle: 'Talk to us on WhatsApp',
-    cardSubtitle: 'Quickest way to discuss scope, timeline, or a security audit—no long form needed.',
+    cardSubtitle: 'Quickest way to discuss scope, timeline, or an AppSec review—no long form needed.',
     quickTopics: [
       {
-        label: 'Security audit',
-        message: 'Hello DevSafe, I would like to discuss a cybersecurity audit or pen-test.'
+        label: 'AppSec review',
+        message: 'Hello DevSafe, I would like to discuss an application security review or authorised pen-test.'
       },
       {
         label: 'Rust / Web / App build',
         message: 'Hello DevSafe, I have a software project (Rust / web / mobile) I would like to discuss.'
+      },
+      {
+        label: 'Monthly care plan',
+        message: 'Hello DevSafe, I would like to discuss a monthly care and security plan for our platform.'
       }
     ]
   },
@@ -91,7 +95,7 @@ const en = {
     badge: 'Yaoundé, Cameroon · Rust enthusiasts',
     headline: 'Cybersecurity and software development, built with Rust.',
     subheadline:
-      'A two-lane engineering agency in Yaoundé: penetration testing and security audits on one side, Rust backends and web & Flutter apps on the other.',
+      'A two-lane engineering agency in Yaoundé: application security reviews and authorised penetration testing on one side, Rust backends, web & Flutter apps and monthly care plans on the other.',
     cta: {
       primary: { text: 'Start a project', href: '#contact' },
       secondary: { text: 'See our work', href: '#work' }
@@ -115,26 +119,26 @@ const en = {
         icon: ShieldCheck as unknown as Component,
         title: 'Cybersecurity',
         description:
-          'We test your applications and infrastructure like an attacker, then hand you a clear report and a prioritised fix plan.',
+          'We test your applications and infrastructure like an attacker under written authorisation, then hand you a clear report and a prioritised fix plan.',
         points: [
-          'Penetration testing & vulnerability assessment',
-          'IDOR, authentication & JWT access-control audits',
+          'Authorised penetration testing & AppSec reviews (written RoE)',
+          'IDOR, authentication & JWT access-control testing',
           'API input validation & server hardening',
           'Plain-language report + prioritised remediation plan'
         ],
-        tags: ['Pen-testing', 'Security Audits', 'Hardening', 'NDA']
+        tags: ['Pen-testing', 'AppSec Reviews', 'Hardening', 'NDA']
       },
       {
         slug: 'software-development',
         icon: Code2 as unknown as Component,
         title: 'Software Development',
         description:
-          'Production backends written in Rust, paired with fast SvelteKit web platforms and low-bandwidth Flutter Android apps.',
+          'Production backends written in Rust, paired with fast SvelteKit web platforms, low-bandwidth Flutter Android apps and optional monthly care plans.',
         points: [
           'Rust backends with Axum, Tokio & Diesel',
           'Typed ConnectRPC, gRPC & Protobuf APIs',
           'PostgreSQL with Row-Level Security',
-          'SvelteKit web apps, Flutter Android & Mobile Money'
+          'SvelteKit, Flutter, Mobile Money & monthly care plans'
         ],
         tags: ['Rust', 'Axum', 'ConnectRPC', 'PostgreSQL RLS', 'SvelteKit', 'Flutter']
       }
@@ -273,7 +277,7 @@ const en = {
   ctaBanner: {
     heading: 'Start a conversation',
     subtext:
-      'Tell us what you are building or auditing. We reply within 24 hours with a clear plan, and mutual NDA is available from the first call.',
+      'Tell us what you are building, securing, or maintaining. We reply within 24 hours with a written scope and proposal, and mutual NDA is available from the first call.',
     action: {
       text: 'contact@devsafe.cm',
       href: 'mailto:contact@devsafe.cm?subject=DevSafe Project Inquiry'
@@ -285,8 +289,9 @@ const en = {
       service: {
         label: 'Lane',
         options: [
-          { value: 'security', label: 'Cybersecurity audit' },
+          { value: 'security', label: 'Application security review / pen-test' },
           { value: 'software', label: 'Software development (Rust / Web / Mobile)' },
+          { value: 'care', label: 'Monthly care & security plan' },
           { value: 'general', label: 'General inquiry' }
         ] as { value: ServiceOption; label: string }[]
       },

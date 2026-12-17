@@ -53,7 +53,7 @@ export type ProjectSection = {
   confidential?: { count: string; title: string; text: string; link: { text: string; href: string } };
 };
 
-export type ServiceOption = 'security' | 'software' | 'general';
+export type ServiceOption = 'security' | 'software' | 'care' | 'general';
 
 export type TeamMember = {
   name: string;

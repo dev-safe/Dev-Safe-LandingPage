@@ -26,12 +26,12 @@ const details: DetailContent = {
     cybersecurity: {
       seoTitle: 'Cybersecurity & Penetration Testing in Cameroon | DevSafe',
       seoDescription:
-        'Security audits and penetration testing from Yaoundé. We test your systems like an attacker, then give you a plain-language report and a prioritised fix plan.',
-      h1: 'Cybersecurity & penetration testing',
-      lead: 'We test your systems the way an attacker would, then hand you a plain-language report and a prioritised plan to fix what matters first.',
+        'Application security reviews, server hardening and authorised penetration testing from Yaoundé. Clear report and prioritised fix plan.',
+      h1: 'Application security & penetration testing',
+      lead: 'We test your applications and servers under written authorisation the way an attacker would, then hand you a plain-language report and a prioritised plan to fix what matters first.',
       formService: 'security',
       includes: {
-        heading: 'What an audit covers',
+        heading: 'What a review covers',
         items: [
           { title: 'Authentication & access control', text: 'Who can log in, what each account can reach, and whether IDOR lets one user see or change another user’s data.' },
           { title: 'Data protection & encryption', text: 'How sensitive data is stored and transmitted, and whether it stays protected if something leaks.' },
@@ -43,10 +43,10 @@ const details: DetailContent = {
       process: {
         heading: 'How it works',
         steps: [
-          { title: 'Free consultation', text: 'Tell us what you run. We reply within 24 hours with a clear plan and a free security pre-audit.' },
-          { title: 'Scope & NDA', text: 'We agree on what to test in a written proposal. Most of our clients work with us under mutual NDA.' },
-          { title: 'Testing', text: 'We probe your systems the way an attacker would, across the areas listed above.' },
-          { title: 'Report & fix plan', text: 'You receive a plain-language report and a prioritised plan to fix what matters first.' }
+          { title: 'Discovery & scoping', text: 'Tell us what you run via WhatsApp or the brief form. We define boundaries and send a written proposal within 24 hours.' },
+          { title: 'Authorisation, RoE & NDA', text: 'Before testing begins, we sign a mutual NDA, written Rules of Engagement with exact target scope, and milestone terms with deposit.' },
+          { title: 'Testing', text: 'We probe your authorised applications and servers the way an attacker would, across the areas listed above.' },
+          { title: 'Report & fix plan', text: 'You receive a plain-language report, a prioritised fix plan, and optional re-verification once patched.' }
         ]
       },
       audience: {
@@ -60,20 +60,24 @@ const details: DetailContent = {
       },
       faq: [
         {
-          q: 'How much does a security audit cost?',
-          a: 'It depends on what we test. Our pricing is built for local institutions, not multinational budgets, and you get a written proposal within 24 hours of your consultation.'
+          q: 'How much does a security review cost?',
+          a: 'It depends on target scope and complexity. Our pricing is built for local institutions, and you get a clear written quote within 24 hours of your scoping call.'
         },
         {
           q: 'Will our findings stay confidential?',
-          a: 'Yes. Confidentiality is our default and most of our clients work with us under NDA.'
+          a: 'Yes. Confidentiality is our default and every security engagement runs under signed written authorisation, Rules of Engagement and mutual NDA.'
         },
         {
           q: 'What do we receive at the end?',
           a: 'A plain-language report of what we found and a prioritised plan to fix what matters first.'
         },
         {
-          q: 'Can you audit systems DevSafe didn’t build?',
-          a: 'Yes. We audit existing websites, apps and APIs, whoever built them.'
+          q: 'Can you review systems DevSafe didn’t build?',
+          a: 'Yes. We review existing websites, apps and APIs with the system owner’s written authorisation.'
+        },
+        {
+          q: 'How do you handle regulated statutory audits?',
+          a: 'We perform application security reviews, hardening and pre-audit readiness on your systems. Where statutory regulatory sign-off is required under Cameroonian law, we coordinate alongside ANTIC-accredited auditors.'
         }
       ]
     },
@@ -107,16 +111,20 @@ const details: DetailContent = {
           {
             title: 'Mobile Money pipelines',
             text: 'Automated MTN and Orange Mobile Money collections, escrow and payouts, as shipped in SENDEUR, Eventra and BookBridge.'
+          },
+          {
+            title: 'Monthly care plans',
+            text: 'Hosting monitoring, security patches, uptime checks and Mobile Money webhook support after launch.'
           }
         ]
       },
       process: {
         heading: 'How we work',
         steps: [
-          { title: 'Architecture & scope', text: 'Free consultation, system diagram and a written proposal within 24 hours.' },
+          { title: 'Scoping & milestone contract', text: 'Discovery call on WhatsApp or via brief, followed within 24 hours by a written scope, fixed milestone price and deposit terms.' },
           { title: 'Contracts & schema', text: 'Protobuf contracts, SQL schemas and Row-Level Security boundaries locked down up front.' },
-          { title: 'Implementation', text: 'Strictly typed Rust services and SvelteKit/Flutter clients built with automated tests.' },
-          { title: 'Security audit & ship', text: 'Endpoint and dependency review before handover, with full client IP ownership.' }
+          { title: 'Implementation', text: 'Strictly typed Rust services and SvelteKit/Flutter clients built with automated tests and milestone demos.' },
+          { title: 'Security gate & handover', text: 'Internal security review before release, full client IP ownership at final payment, and optional monthly care plan.' }
         ]
       },
       audience: {
@@ -147,7 +155,7 @@ const details: DetailContent = {
         },
         {
           q: 'How do we get started?',
-          a: 'Book a free consultation. We reply within 24 hours with a clear plan and written proposal.'
+          a: 'Message us on WhatsApp or send a written brief. We schedule a quick scoping call and send a written milestone proposal within 24 hours.'
         }
       ]
     }

@@ -24,12 +24,12 @@ const details: DetailContent = {
     cybersecurity: {
       seoTitle: 'Cybersécurité & tests d’intrusion au Cameroun | DevSafe',
       seoDescription:
-        'Audits de sécurité et tests d’intrusion depuis Yaoundé. Nous testons vos systèmes comme un attaquant, puis livrons un rapport clair et un plan de correction priorisé.',
-      h1: 'Cybersécurité & tests d’intrusion',
-      lead: 'Nous testons vos systèmes comme le ferait un attaquant, puis vous remettons un rapport en langage clair et un plan priorisé pour corriger l’essentiel en premier.',
+        'Revues de sécurité applicative, durcissement serveur et tests d’intrusion autorisés depuis Yaoundé. Rapport clair et plan de correction priorisé.',
+      h1: 'Sécurité applicative & tests d’intrusion',
+      lead: 'Nous testons vos applications et serveurs sous autorisation écrite comme le ferait un attaquant, puis vous remettons un rapport clair et un plan priorisé pour corriger l’essentiel en premier.',
       formService: 'security',
       includes: {
-        heading: 'Ce que couvre un audit',
+        heading: 'Ce que couvre une revue',
         items: [
           { title: 'Authentification et contrôle d’accès', text: 'Qui peut se connecter, ce que chaque compte peut atteindre, et si une faille IDOR permet d’accéder aux données d’un autre utilisateur.' },
           { title: 'Protection et chiffrement des données', text: 'Comment les données sensibles sont stockées et transmises, et si elles restent protégées en cas de fuite.' },
@@ -41,10 +41,10 @@ const details: DetailContent = {
       process: {
         heading: 'Comment ça se passe',
         steps: [
-          { title: 'Consultation gratuite', text: 'Décrivez vos systèmes. Nous répondons sous 24\u00A0heures avec un plan clair et un pré-audit de sécurité gratuit.' },
-          { title: 'Périmètre et NDA', text: 'Nous fixons le périmètre dans une proposition écrite. La plupart de nos clients travaillent avec nous sous NDA mutuel.' },
-          { title: 'Tests', text: 'Nous éprouvons vos systèmes comme le ferait un attaquant, sur tous les points ci-dessus.' },
-          { title: 'Rapport et plan de correction', text: 'Vous recevez un rapport en langage clair et un plan priorisé pour corriger l’essentiel en premier.' }
+          { title: 'Cadrage initial', text: 'Décrivez vos systèmes sur WhatsApp ou via le formulaire. Nous fixons le périmètre et envoyons une proposition écrite sous 24\u00A0heures.' },
+          { title: 'Autorisation, cadre de test & NDA', text: 'Avant tout test, nous signons un NDA mutuel, un cadre écrit précisant les cibles autorisées (Rules of Engagement), et l’acompte de démarrage.' },
+          { title: 'Tests', text: 'Nous éprouvons vos applications et serveurs autorisés comme le ferait un attaquant, sur tous les points ci-dessus.' },
+          { title: 'Rapport & plan de correction', text: 'Vous recevez un rapport en langage clair, un plan de correction priorisé et une contre-vérification optionnelle après correctifs.' }
         ]
       },
       audience: {
@@ -58,20 +58,24 @@ const details: DetailContent = {
       },
       faq: [
         {
-          q: 'Combien coûte un audit de sécurité\u00A0?',
-          a: 'Cela dépend de ce que nous testons. Nos tarifs sont pensés pour les institutions locales, pas pour les budgets des multinationales, et vous recevez une proposition écrite sous 24\u00A0heures.'
+          q: 'Combien coûte une revue de sécurité\u00A0?',
+          a: 'Cela dépend du périmètre cible et de sa complexité. Nos tarifs sont adaptés aux réalités locales, et vous recevez un devis écrit sous 24\u00A0heures après le cadrage.'
         },
         {
           q: 'Nos résultats restent-ils confidentiels\u00A0?',
-          a: 'Oui. La confidentialité est notre règle par défaut et la plupart de nos clients travaillent avec nous sous NDA.'
+          a: 'Oui. La confidentialité est notre règle par défaut et chaque mission s’effectue sous autorisation écrite signée, cadre d’engagement et NDA mutuel.'
         },
         {
           q: 'Que recevons-nous à la fin\u00A0?',
           a: 'Un rapport en langage clair sur ce que nous avons trouvé et un plan priorisé pour corriger l’essentiel en premier.'
         },
         {
-          q: 'Pouvez-vous auditer des systèmes que DevSafe n’a pas construits\u00A0?',
-          a: 'Oui. Nous auditons vos sites, applications et API existants, quel que soit leur développeur.'
+          q: 'Pouvez-vous tester des systèmes que DevSafe n’a pas construits\u00A0?',
+          a: 'Oui. Nous évaluons des sites, applications et API existants avec l’autorisation écrite de leur propriétaire.'
+        },
+        {
+          q: 'Comment gérez-vous les audits réglementaires obligatoires\u00A0?',
+          a: 'Nous assurons les revues de sécurité applicative, le durcissement et la préparation technique en amont. Lorsqu’une certification réglementaire est requise par la loi camerounaise, nous intervenons en coordination avec des auditeurs agréés par l’ANTIC.'
         }
       ]
     },
@@ -105,16 +109,20 @@ const details: DetailContent = {
           {
             title: 'Pipelines Mobile Money',
             text: 'Collecte, séquestre et reversements automatisés MTN et Orange Mobile Money, comme sur SENDEUR, Eventra et BookBridge.'
+          },
+          {
+            title: 'Forfaits mensuels de maintenance',
+            text: 'Suivi d’hébergement, correctifs de sécurité, surveillance de disponibilité et suivi Mobile Money après lancement.'
           }
         ]
       },
       process: {
         heading: 'Notre méthode',
         steps: [
-          { title: 'Architecture & périmètre', text: 'Consultation gratuite, schéma système et proposition écrite sous 24\u00A0heures.' },
+          { title: 'Cadrage & contrat par jalons', text: 'Échange sur WhatsApp ou par brief écrit, suivi sous 24\u00A0heures d’un périmètre écrit, d’un prix par jalon et des conditions d’acompte.' },
           { title: 'Contrats & schémas', text: 'Contrats Protobuf, schémas SQL et règles Row-Level Security figés dès le départ.' },
-          { title: 'Implémentation', text: 'Services Rust strictement typés et clients SvelteKit/Flutter livrés avec tests automatisés.' },
-          { title: 'Audit & mise en ligne', text: 'Revue des endpoints et dépendances avant remise, avec propriété intellectuelle client intégrale.' }
+          { title: 'Implémentation', text: 'Services Rust strictement typés et clients SvelteKit/Flutter livrés avec tests automatisés et démos par jalon.' },
+          { title: 'Revue de sécurité & remise', text: 'Revue de sécurité interne avant mise en ligne, propriété intellectuelle intégrale au solde, et forfait mensuel optionnel.' }
         ]
       },
       audience: {
@@ -145,7 +153,7 @@ const details: DetailContent = {
         },
         {
           q: 'Comment démarrer\u00A0?',
-          a: 'Réservez une consultation gratuite. Nous répondons sous 24\u00A0heures avec un plan clair et une proposition écrite.'
+          a: 'Écrivez-nous sur WhatsApp ou envoyez un brief écrit. Nous planifions un appel de cadrage et envoyons une proposition écrite par jalons sous 24\u00A0heures.'
         }
       ]
     }

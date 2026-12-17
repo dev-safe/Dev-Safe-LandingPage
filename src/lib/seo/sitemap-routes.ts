@@ -7,10 +7,10 @@ import type { SitemapEntry } from './sitemap';
  * page's copy or visuals; shared chrome (navbar, footer) doesn't count. Keyed by slug, so
  * `npm run check` fails until a new service or project gets a date.
  */
-const homeUpdated = '2026-12-08';
+const homeUpdated = '2026-12-17';
 const serviceUpdated: Record<ServiceSlug, string> = {
-  cybersecurity: '2026-12-08',
-  'software-development': '2026-12-08'
+  cybersecurity: '2026-12-17',
+  'software-development': '2026-12-17'
 };
 const projectUpdated: Record<ProjectSlug, string> = {
   bookbridge: '2026-11-07',

@@ -47,6 +47,11 @@
               </a>
             </li>
           {/each}
+          <li>
+            <a href={localizePath('/tools', c.meta.lang)} class="text-ds-fg-muted hover:text-ds-accent transition-colors">
+              {c.tools.navLabel}
+            </a>
+          </li>
         </ul>
       </div>
 

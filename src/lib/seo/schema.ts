@@ -284,3 +284,34 @@ export function projectPageJsonLd(c: SiteContent, slug: ProjectSlug) {
     ]
   };
 }
+
+/** JSON-LD for the passive security headers checker tool page. */
+export function toolsPageJsonLd(c: SiteContent) {
+  const { lang } = c.meta;
+  const inLanguage = localeConfig[lang].htmlLang;
+  const pageUrl = absoluteUrl(localizePath('/tools', lang));
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      webPageJsonLd(pageUrl, c.tools.seoTitle, c.tools.seoDescription, inLanguage, {
+        mainEntity: { '@id': `${pageUrl}#app` }
+      }),
+      {
+        '@type': 'WebApplication',
+        '@id': `${pageUrl}#app`,
+        name: c.tools.heading,
+        description: c.tools.seoDescription,
+        applicationCategory: 'SecurityApplication',
+        operatingSystem: 'Web',
+        url: pageUrl,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'XAF' },
+        creator: { '@id': orgId },
+        inLanguage
+      },
+      breadcrumbJsonLd(pageUrl, [
+        homeCrumb(c, lang),
+        { name: c.tools.navLabel, url: pageUrl }
+      ])
+    ]
+  };
+}

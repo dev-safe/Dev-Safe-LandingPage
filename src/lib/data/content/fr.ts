@@ -81,6 +81,7 @@ const fr: SiteContent = {
       { name: 'Services', href: '#services' },
       { name: 'Réalisations', href: '#work' },
       { name: 'Équipe', href: '#team' },
+      { name: 'Outils', href: '/tools' },
       { name: 'Contact', href: '#contact' }
     ],
     actions: {
@@ -431,6 +432,100 @@ const fr: SiteContent = {
       sent: 'Nous répondrons à',
       within: 'sous 24\u00A0heures.',
       again: 'Envoyer un autre message'
+    }
+  },
+
+  tools: {
+    navLabel: 'Outils',
+    seoTitle: 'Vérificateur gratuit d’en-têtes sécurité & HTTPS | DevSafe',
+    seoDescription:
+      'Analyse passive et rapide des en-têtes HTTP de sécurité et du HTTPS de tout site public. Note instantanée de A+ à F et correctifs priorisés—sans scan intrusif.',
+    eyebrow: 'Outil gratuit · Contrôle passif',
+    heading: 'Vérificateur d’en-têtes sécurité & HTTPS',
+    lead: 'Vérifiez si un site public expose HSTS, Content-Security-Policy, la protection clickjacking, MIME-sniffing ou des versions serveur. Requête HEAD en lecture seule—zéro scan intrusif.',
+    form: {
+      label: 'URL ou domaine public',
+      placeholder: 'exemple.com',
+      submit: 'Analyser',
+      submitting: 'Analyse…',
+      tryExample: 'Tester devsafe.cm'
+    },
+    disclaimer:
+      'Passif et en lecture seule\u00A0: analyse uniquement les en-têtes HTTP publics. Ne sonde aucun endpoint, ne soumet aucun formulaire et ne remplace pas une revue AppSec autorisée.',
+    statusLabels: {
+      pass: 'OK',
+      warn: 'À renforcer',
+      fail: 'Absent'
+    },
+    summary: {
+      scoreLabel: 'Score',
+      finalUrlLabel: 'URL finale',
+      statusLabel: 'Statut HTTP',
+      redirectsLabel: 'Redirections',
+      upgradedLabel: 'Redirigé vers HTTPS',
+      yes: 'Oui',
+      no: 'Non',
+      observedLabel: 'En-tête observé',
+      noneLabel: 'Non défini',
+      recommendationLabel: 'Correctif conseillé',
+      ctaHeading: 'Besoin d’une vraie revue AppSec humaine\u00A0?',
+      ctaText:
+        'Les en-têtes ne sont que la première couche. Nous testons l’authentification, le contrôle d’accès (IDOR/JWT), la validation d’API et le durcissement serveur sous cadre écrit et NDA.',
+      ctaButton: 'Envoyer le résultat sur WhatsApp',
+      whatsappTemplate: (domain: string, grade: string, score: number) =>
+        `Bonjour DevSafe, je viens d’analyser ${domain} sur devsafe.cm/fr/tools (note ${grade}, ${score}/100) et j’aimerais discuter d’une revue AppSec.`
+    },
+    errors: {
+      invalid_url: 'Entrez un domaine public ou une URL http(s) valide (sans identifiants ni port personnalisé).',
+      blocked_target: 'Les adresses internes, localhost et IP brutes sont bloquées par sécurité.',
+      rate_limited: 'Trop d’analyses depuis cette connexion. Patientez quelques minutes puis réessayez.',
+      dns_failed: 'Impossible de résoudre le DNS de ce domaine. Vérifiez l’orthographe et réessayez.',
+      timeout: 'Le serveur cible a mis trop de temps à répondre (limite 6\u00A0s).',
+      too_many_redirects: 'Trop de redirections pour atteindre cette URL.',
+      unreachable: 'Impossible de joindre ce serveur. Vérifiez qu’il est accessible publiquement.',
+      network: 'Erreur réseau pendant l’analyse. Veuillez réessayer.'
+    },
+    checks: {
+      https: {
+        title: 'Transport HTTPS',
+        description: 'Garantit le chiffrement en transit contre l’interception et l’altération.',
+        fix: 'Servez le site en HTTPS avec un certificat TLS valide et redirigez tout le trafic HTTP en 301 vers HTTPS.'
+      },
+      hsts: {
+        title: 'Strict-Transport-Security (HSTS)',
+        description: 'Oblige les navigateurs à se connecter uniquement en HTTPS pour bloquer les attaques de rétrogradation.',
+        fix: 'Envoyez Strict-Transport-Security: max-age=31536000; includeSubDomains; preload sur les réponses HTTPS.'
+      },
+      csp: {
+        title: 'Content-Security-Policy (CSP)',
+        description: 'Limite les scripts, styles, iframes et API autorisés—défense majeure contre le XSS.',
+        fix: 'Définissez une CSP stricte commençant par default-src \'self\' et frame-ancestors \'none\', en évitant \'unsafe-eval\' et \'unsafe-inline\' si possible.'
+      },
+      clickjacking: {
+        title: 'Protection clickjacking',
+        description: 'Empêche les sites malveillants d’intégrer vos pages dans des iframes cachées.',
+        fix: 'Ajoutez X-Frame-Options: DENY (ou SAMEORIGIN) avec CSP frame-ancestors \'none\'.'
+      },
+      nosniff: {
+        title: 'X-Content-Type-Options',
+        description: 'Empêche les navigateurs d’interpréter des fichiers statiques comme des scripts.',
+        fix: 'Ajoutez X-Content-Type-Options: nosniff sur toutes les réponses.'
+      },
+      referrer: {
+        title: 'Referrer-Policy',
+        description: 'Limite les informations d’URL transmises aux sites tiers lors de la navigation.',
+        fix: 'Utilisez Referrer-Policy: strict-origin-when-cross-origin ou no-referrer.'
+      },
+      permissions: {
+        title: 'Permissions-Policy',
+        description: 'Désactive les fonctions navigateur inutiles (caméra, micro, géolocalisation, USB).',
+        fix: 'Envoyez Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=().'
+      },
+      fingerprint: {
+        title: 'Fuite de version serveur/framework',
+        description: 'Évite d’exposer des versions exactes (ex.\u00A0X-Powered-By) qui facilitent la reconnaissance.',
+        fix: 'Retirez X-Powered-By et masquez les numéros de version du serveur sur le reverse proxy.'
+      }
     }
   },
 

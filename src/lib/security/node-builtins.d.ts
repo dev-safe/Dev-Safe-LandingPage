@@ -1,0 +1,23 @@
+declare module 'node:dns/promises' {
+  export interface LookupAddress {
+    address: string;
+    family: number;
+  }
+  export function lookup(
+    hostname: string,
+    options: { all: true; verbatim?: boolean }
+  ): Promise<LookupAddress[]>;
+}
+
+declare module 'node:test' {
+  export function describe(name: string, fn: () => void): void;
+  export function it(name: string, fn: () => void | Promise<void>): void;
+}
+
+declare module 'node:assert/strict' {
+  const assert: {
+    equal<T>(actual: T, expected: T, message?: string): void;
+    deepEqual<T>(actual: T, expected: T, message?: string): void;
+  };
+  export default assert;
+}

@@ -70,17 +70,22 @@ src/
 │   │   ├── details/          # Service and case-study page copy (en.ts, fr.ts)
 │   │   ├── types.ts          # Shared content types
 │   │   └── index.ts          # t() / getContent(lang) helpers
-│   └── seo/
-│       ├── schema.ts         # JSON-LD structured data
-│       ├── sitemap.ts        # Sitemap XML renderer
-│       └── sitemap-routes.ts # Static routes + dynamic collections published in the sitemap
+│   ├── seo/
+│   │   ├── schema.ts         # JSON-LD structured data
+│   │   ├── sitemap.ts        # Sitemap XML renderer
+│   │   └── sitemap-routes.ts # Static routes + dynamic collections published in the sitemap
+│   └── security/
+│       ├── header-check.ts      # Pure URL validation, SSRF IP guard & header grading
+│       └── header-check.test.ts # Unit tests (node --test)
 ├── routes/
 │   ├── +error.svelte         # Error page (404 / 500)
 │   ├── +layout.svelte        # Imports global CSS, preloads fonts & favicon link
-│   ├── +layout.ts            # prerender = true for the whole site
+│   ├── +layout.ts            # prerender = true for static pages
+│   ├── api/security-check/   # Dynamic SSRF-hardened HEAD header checker (prerender = false)
 │   ├── [[lang=lang]]/        # Pages for / (en) and /fr (fr)
 │   │   ├── +page.svelte      # Home page with SEO headers
 │   │   ├── +page.ts          # Prerender entries for /fr
+│   │   ├── tools/            # Passive Security Headers & HTTPS Quick Checker
 │   │   ├── services/[slug]/  # Service pages (cybersecurity, software-development)
 │   │   └── work/[slug]/      # Case studies (bookbridge, sendeur, eventra)
 │   ├── robots.txt/+server.ts # Prerendered robots.txt

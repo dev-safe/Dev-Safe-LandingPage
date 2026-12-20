@@ -84,6 +84,7 @@ const en = {
       { name: 'Services', href: '#services' },
       { name: 'Work', href: '#work' },
       { name: 'Team', href: '#team' },
+      { name: 'Tools', href: '/tools' },
       { name: 'Contact', href: '#contact' }
     ],
     actions: {
@@ -434,6 +435,100 @@ const en = {
       sent: 'We will reply to',
       within: 'within 24 hours.',
       again: 'Send another message'
+    }
+  },
+
+  tools: {
+    navLabel: 'Tools',
+    seoTitle: 'Free Security Headers & HTTPS Quick Checker | DevSafe',
+    seoDescription:
+      'Run a fast, passive HTTP security headers and HTTPS check on any public website. Instant A+ to F grade and prioritised fix tips—no intrusive scanning.',
+    eyebrow: 'Free utility · Passive check',
+    heading: 'Security Headers & HTTPS Checker',
+    lead: 'Check whether a public website exposes HSTS, Content-Security-Policy, clickjacking, MIME-sniffing, and server-version leaks. Read-only HEAD request—zero intrusive scanning.',
+    form: {
+      label: 'Public website URL or domain',
+      placeholder: 'example.com',
+      submit: 'Check headers',
+      submitting: 'Checking…',
+      tryExample: 'Try devsafe.cm'
+    },
+    disclaimer:
+      'Passive & read-only: checks public HTTP response headers only. It never probes endpoints, submits forms or replaces an authorised AppSec review.',
+    statusLabels: {
+      pass: 'Pass',
+      warn: 'Warn',
+      fail: 'Missing'
+    },
+    summary: {
+      scoreLabel: 'Score',
+      finalUrlLabel: 'Final URL',
+      statusLabel: 'HTTP status',
+      redirectsLabel: 'Redirects',
+      upgradedLabel: 'Upgraded to HTTPS',
+      yes: 'Yes',
+      no: 'No',
+      observedLabel: 'Observed header',
+      noneLabel: 'Not set',
+      recommendationLabel: 'Fix tip',
+      ctaHeading: 'Want a real human AppSec review?',
+      ctaText:
+        'Headers are only the outer layer. We test authentication, access control (IDOR/JWT), API validation and server hardening under written Rules of Engagement & NDA.',
+      ctaButton: 'Send results on WhatsApp',
+      whatsappTemplate: (domain: string, grade: string, score: number) =>
+        `Hello DevSafe, I just checked ${domain} on devsafe.cm/tools (grade ${grade}, ${score}/100) and would like to discuss an AppSec review.`
+    },
+    errors: {
+      invalid_url: 'Enter a valid public domain or http(s) URL (no credentials or custom ports).',
+      blocked_target: 'Internal, localhost and raw IP targets are blocked for safety.',
+      rate_limited: 'Too many checks from this connection. Please wait a few minutes and try again.',
+      dns_failed: 'Could not resolve DNS for that domain. Check the spelling and try again.',
+      timeout: 'The target server took too long to respond (6s limit).',
+      too_many_redirects: 'Too many redirects while reaching that URL.',
+      unreachable: 'Could not connect to that server. Make sure it is publicly reachable.',
+      network: 'Network error while running the check. Please try again.'
+    },
+    checks: {
+      https: {
+        title: 'HTTPS transport',
+        description: 'Ensures traffic is encrypted in transit to prevent interception and tampering.',
+        fix: 'Serve the site over HTTPS with a valid TLS certificate and redirect all HTTP traffic with a 301 to HTTPS.'
+      },
+      hsts: {
+        title: 'Strict-Transport-Security (HSTS)',
+        description: 'Instructs browsers to only ever connect over HTTPS, blocking protocol-downgrade attacks.',
+        fix: 'Send Strict-Transport-Security: max-age=31536000; includeSubDomains; preload on HTTPS responses.'
+      },
+      csp: {
+        title: 'Content-Security-Policy (CSP)',
+        description: 'Restricts which scripts, styles, frames and APIs the browser may load—key defense against XSS.',
+        fix: 'Define a strict CSP starting with default-src \'self\' and frame-ancestors \'none\', avoiding \'unsafe-eval\' and \'unsafe-inline\' where possible.'
+      },
+      clickjacking: {
+        title: 'Clickjacking protection',
+        description: 'Prevents hostile websites from embedding your pages inside hidden iframes.',
+        fix: 'Set X-Frame-Options: DENY (or SAMEORIGIN) alongside CSP frame-ancestors \'none\'.'
+      },
+      nosniff: {
+        title: 'X-Content-Type-Options',
+        description: 'Stops browsers from MIME-sniffing files into executable scripts.',
+        fix: 'Add X-Content-Type-Options: nosniff to every response.'
+      },
+      referrer: {
+        title: 'Referrer-Policy',
+        description: 'Limits how much URL path or query data leaks to third-party sites on navigation.',
+        fix: 'Use Referrer-Policy: strict-origin-when-cross-origin or no-referrer.'
+      },
+      permissions: {
+        title: 'Permissions-Policy',
+        description: 'Disables browser features your site does not need (camera, microphone, geolocation, USB).',
+        fix: 'Send Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=().'
+      },
+      fingerprint: {
+        title: 'Server & framework disclosure',
+        description: 'Avoids advertising exact backend versions (e.g. X-Powered-By) that simplify attacker recon.',
+        fix: 'Strip X-Powered-By and suppress detailed Server version numbers at the reverse proxy.'
+      }
     }
   },
 

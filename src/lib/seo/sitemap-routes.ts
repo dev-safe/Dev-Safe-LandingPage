@@ -45,6 +45,7 @@ const existingRoutes = new Map(pageFiles.map(toRoute).map((r) => [r.path, r]));
 /** Static pages and their crawl hints. Add a route here when you create its page. */
 export const staticRoutes: SitemapEntry[] = [
   { path: '/', changefreq: 'daily', priority: 1.0, lastmod: homeUpdated },
+  { path: '/tools', changefreq: 'monthly', priority: 0.7, lastmod: '2026-12-20' },
   { path: '/services', changefreq: 'weekly', priority: 0.8 },
   { path: '/about', changefreq: 'monthly', priority: 0.7 },
   { path: '/contact', changefreq: 'monthly', priority: 0.7 }

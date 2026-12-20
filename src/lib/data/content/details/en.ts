@@ -167,11 +167,36 @@ const details: DetailContent = {
       seoDescription:
         'BookBridge helps Cameroonian students buy and sell textbooks nearby with Mobile Money escrow and seller ratings. Award-winning, now on Google Play.',
       kind: 'product',
+      metrics: [
+        { value: 'Google Play', label: 'Live on Android' },
+        { value: '3rd place', label: 'ICT for Africa Summit' },
+        { value: 'Top 5', label: 'PROMOTE 2026' },
+        { value: 'CRTV', label: 'National broadcast feature' }
+      ],
       story: {
         heading: 'Why we built it',
         paragraphs: [
           'After his GCE exams, our founder had a pile of textbooks he no longer needed and no way to reach the students who did.',
           'The books existed and the students existed. The missing piece was trust: a safe way to find each other, agree on a price and pay.'
+        ]
+      },
+      challenge: {
+        heading: 'The engineering challenge',
+        summary:
+          'Students needed a way to trade used textbooks locally without worrying about scams, heavy mobile data usage or broken payment handoffs.',
+        approaches: [
+          {
+            title: 'Escrow payment safety',
+            text: 'Built a multi-party Mobile Money escrow pipeline so buyer funds stay protected until textbook handover is confirmed.'
+          },
+          {
+            title: 'Low-bandwidth Android UX',
+            text: 'Kept the Flutter client lightweight and fast so searches, chats and FCFA listings stay usable on tight student data bundles.'
+          },
+          {
+            title: 'Campus-first discovery',
+            text: 'Structured filters around university, academic level and major so students find exact textbooks nearby instead of generic classifieds.'
+          }
         ]
       },
       features: {
@@ -203,6 +228,31 @@ const details: DetailContent = {
       seoDescription:
         'SENDEUR combines a digital wallet, QR scan-to-pay, Mobile Money transfers, merchant payments, tiered KYC and chat on a Rust Axum + ConnectRPC backend.',
       kind: 'client',
+      metrics: [
+        { value: 'Rust 2024', label: 'Axum + Tokio backend' },
+        { value: 'ConnectRPC', label: 'Typed Protobuf contracts' },
+        { value: 'Argon2 + JWT', label: 'Hardened auth layer' },
+        { value: 'Android & Web', label: 'Cross-platform Flutter client' }
+      ],
+      challenge: {
+        heading: 'The engineering challenge',
+        summary:
+          'Combining a digital wallet, QR merchant payments, Mobile Money bridges, tiered KYC and social messaging requires strict type safety and zero shortcuts on authentication.',
+        approaches: [
+          {
+            title: 'Schema-first RPC contracts',
+            text: 'Shared Protobuf definitions across the Rust Axum/ConnectRPC server and Flutter client to prevent silent API contract drift.'
+          },
+          {
+            title: 'Hardened wallet auth & data',
+            text: 'Layered Argon2 password hashing, JWT authentication, constant-time cryptography and versioned Diesel PostgreSQL migrations.'
+          },
+          {
+            title: 'Unified financial & social flows',
+            text: 'Designed clean separation between P2P transfers, Mobile Money top-ups/withdrawals, merchant acceptance, bill pay and progressive KYC limits.'
+          }
+        ]
+      },
       features: {
         heading: 'What it does',
         items: [
@@ -230,6 +280,31 @@ const details: DetailContent = {
       seoDescription:
         'Eventra is an event platform for organisers in Cameroon: secure QR tickets, paid voting contests and bookings with MTN and Orange Mobile Money payouts.',
       kind: 'client',
+      metrics: [
+        { value: '200+', label: 'Events organised' },
+        { value: '50k+', label: 'Votes processed' },
+        { value: '98%', label: 'Platform satisfaction' },
+        { value: 'MTN & Orange', label: 'Automated payouts' }
+      ],
+      challenge: {
+        heading: 'The engineering challenge',
+        summary:
+          'Event platforms face sharp traffic bursts during live contests and check-in windows, where double-counted votes, fake tickets or delayed payouts quickly break organiser trust.',
+        approaches: [
+          {
+            title: 'Rust gRPC concurrency',
+            text: 'Built the core backend in Rust with typed gRPC APIs to handle bursty voting traffic and concurrent ticket checks with low server overhead.'
+          },
+          {
+            title: 'Door-ready QR ticketing',
+            text: 'Issued tamper-resistant QR tickets paired with fast mobile-friendly verification flows designed for busy event entrances.'
+          },
+          {
+            title: 'Reliable Mobile Money payouts',
+            text: 'Integrated MTN and Orange Mobile Money settlement directly into the platform so organisers receive contest and ticket proceeds cleanly.'
+          }
+        ]
+      },
       features: {
         heading: 'What it does',
         items: [

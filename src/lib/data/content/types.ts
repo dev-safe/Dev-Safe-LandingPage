@@ -73,6 +73,12 @@ export type TeamMember = {
 
 export type TitledText = { title: string; text: string };
 export type FaqItem = { q: string; a: string };
+export type ProjectMetric = { value: string; label: string };
+export type ProjectChallenge = {
+  heading: string;
+  summary: string;
+  approaches: TitledText[];
+};
 
 export type ProcessStep = {
   number: string;
@@ -113,7 +119,9 @@ export type ProjectDetail = {
   seoDescription: string;
   /** Who the project is for: an owned product or a client project. */
   kind: 'product' | 'client';
+  metrics: ProjectMetric[];
   story?: { heading: string; paragraphs: string[] };
+  challenge: ProjectChallenge;
   features: { heading: string; items: TitledText[] };
   build: { heading: string; items: string[] };
   links?: ExternalLink[];

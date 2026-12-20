@@ -271,7 +271,24 @@ const en = {
           medium: 'https://medium.com/@tanyibesong.bryanmaurice'
         }
       }
-    ] as TeamMember[]
+    ] as TeamMember[],
+    ethos: {
+      eyebrow: 'Why clients work with us',
+      pillars: [
+        {
+          title: 'Direct to the engineers',
+          text: 'Talk directly to the CTO writing the Rust backend, the Cybersecurity Lead reviewing your APIs, and the Founder steering delivery—no middlemen or account-manager layers.'
+        },
+        {
+          title: 'Young, ambitious, already shipping',
+          text: 'Cybersecurity and systems engineers in Yaoundé active in OWASP and GDGoC, recognised at ICT for Africa (3rd place) and PROMOTE 2026 (Top 5), shipping real platforms instead of slide decks.'
+        },
+        {
+          title: 'Engineered for local constraints',
+          text: 'Low-footprint Rust backends, fast SvelteKit & Flutter interfaces, and native MTN/Orange Mobile Money flows built for real mobile bandwidth.'
+        }
+      ]
+    }
   },
 
   process: {

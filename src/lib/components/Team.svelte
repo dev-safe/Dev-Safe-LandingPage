@@ -97,5 +97,23 @@
         </article>
       {/each}
     </div>
+
+    <div class="mt-8 rounded-lg border border-ds-border bg-ds-bg p-6 sm:p-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-ds-accent mb-5">
+        {team.ethos.eyebrow}
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {#each team.ethos.pillars as pillar (pillar.title)}
+          <div>
+            <h3 class="font-body text-sm sm:text-base font-bold text-ds-fg leading-snug">
+              {pillar.title}
+            </h3>
+            <p class="mt-1.5 font-body text-sm text-ds-fg-muted leading-relaxed">
+              {pillar.text}
+            </p>
+          </div>
+        {/each}
+      </div>
+    </div>
   </div>
 </section>

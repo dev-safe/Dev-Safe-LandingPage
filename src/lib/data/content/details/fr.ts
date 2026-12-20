@@ -165,11 +165,36 @@ const details: DetailContent = {
       seoDescription:
         'BookBridge aide les étudiants camerounais à acheter et vendre des manuels près de chez eux, avec séquestre Mobile Money et notes vendeurs. App primée, disponible sur Google Play.',
       kind: 'product',
+      metrics: [
+        { value: 'Google Play', label: 'En ligne sur Android' },
+        { value: '3e place', label: 'ICT for Africa Summit' },
+        { value: 'Top 5', label: 'PROMOTE 2026' },
+        { value: 'CRTV', label: 'Présenté à la télévision' }
+      ],
       story: {
         heading: 'Pourquoi nous l’avons créé',
         paragraphs: [
           'Après ses examens du GCE, notre fondateur avait une pile de manuels dont il n’avait plus besoin, et aucun moyen de joindre les élèves qui en cherchaient.',
           'Les livres existaient, les étudiants aussi. Il manquait la confiance\u00A0: un moyen sûr de se trouver, de s’accorder sur un prix et de payer.'
+        ]
+      },
+      challenge: {
+        heading: 'Le défi technique',
+        summary:
+          'Les étudiants avaient besoin d’échanger leurs manuels localement sans craindre les arnaques, la surconsommation de données mobiles ni les paiements incertains.',
+        approaches: [
+          {
+            title: 'Sécurité par séquestre',
+            text: 'Conception d’un circuit automatisé Mobile Money sous séquestre pour protéger les fonds de l’acheteur jusqu’à la remise confirmée du manuel.'
+          },
+          {
+            title: 'Expérience Android légère',
+            text: 'Un client Flutter pensé pour rester rapide et économe en données sur les petits forfaits étudiants.'
+          },
+          {
+            title: 'Recherche orientée campus',
+            text: 'Filtres par université, niveau et filière pour trouver le bon manuel à proximité plutôt que de parcourir des annonces généralistes.'
+          }
         ]
       },
       features: {
@@ -201,6 +226,31 @@ const details: DetailContent = {
       seoDescription:
         'SENDEUR réunit portefeuille numérique, paiement par QR code, transferts Mobile Money, encaissements marchands, vérification d’identité progressive et messagerie sur un backend Rust Axum + ConnectRPC.',
       kind: 'client',
+      metrics: [
+        { value: 'Rust 2024', label: 'Backend Axum + Tokio' },
+        { value: 'ConnectRPC', label: 'Contrats Protobuf typés' },
+        { value: 'Argon2 + JWT', label: 'Authentification durcie' },
+        { value: 'Android & Web', label: 'Client Flutter multiplateforme' }
+      ],
+      challenge: {
+        heading: 'Le défi technique',
+        summary:
+          'Réunir portefeuille numérique, paiements QR marchands, passerelle Mobile Money, KYC progressif et messagerie impose un typage strict et aucune concession sur l’authentification.',
+        approaches: [
+          {
+            title: 'Contrats RPC pilotés par schéma',
+            text: 'Définitions Protobuf partagées entre le serveur Rust Axum/ConnectRPC et le client Flutter pour éliminer les dérives d’API.'
+          },
+          {
+            title: 'Authentification & données durcies',
+            text: 'Hachage Argon2, JWT en couches, primitives cryptographiques en temps constant et migrations Diesel PostgreSQL versionnées.'
+          },
+          {
+            title: 'Flux financiers & sociaux unifiés',
+            text: 'Séparation claire entre transferts P2P, dépôts/retraits Mobile Money, encaissements marchands, factures et paliers KYC progressifs.'
+          }
+        ]
+      },
       features: {
         heading: 'Ce que fait la plateforme',
         items: [
@@ -228,6 +278,31 @@ const details: DetailContent = {
       seoDescription:
         'Eventra est une plateforme événementielle pour les organisateurs au Cameroun\u00A0: billets QR sécurisés, votes payants et réservations, reversés via MTN et Orange Money.',
       kind: 'client',
+      metrics: [
+        { value: '200+', label: 'Événements organisés' },
+        { value: '50k+', label: 'Votes traités' },
+        { value: '98\u00A0%', label: 'Satisfaction plateforme' },
+        { value: 'MTN & Orange', label: 'Reversements automatisés' }
+      ],
+      challenge: {
+        heading: 'Le défi technique',
+        summary:
+          'Les plateformes événementielles subissent de forts pics de trafic lors des votes et des entrées, où les doublons de vote, faux billets ou retards de paiement brisent vite la confiance.',
+        approaches: [
+          {
+            title: 'Concurrence Rust gRPC',
+            text: 'Backend cœur en Rust avec API gRPC typées pour absorber les pics de votes et les contrôles de billets simultanés à faible empreinte serveur.'
+          },
+          {
+            title: 'Billetterie QR pour l’entrée',
+            text: 'Billets QR infalsifiables associés à un parcours de vérification rapide conçu pour les files d’attente en événement.'
+          },
+          {
+            title: 'Reversements Mobile Money fiables',
+            text: 'Intégration directe de MTN et Orange Mobile Money pour régler proprement les recettes de billetterie et de concours.'
+          }
+        ]
+      },
       features: {
         heading: 'Ce que fait la plateforme',
         items: [

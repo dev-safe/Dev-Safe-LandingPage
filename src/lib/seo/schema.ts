@@ -161,6 +161,16 @@ export function homeJsonLd(c: SiteContent) {
         mentions: apps.map((app) => ({ '@id': app['@id'] })),
         inLanguage
       },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage,
+        mainEntity: c.faq.items.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a }
+        }))
+      },
       ...apps
     ]
   };

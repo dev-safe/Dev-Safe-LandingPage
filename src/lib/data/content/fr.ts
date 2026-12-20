@@ -271,6 +271,115 @@ const fr: SiteContent = {
     ]
   },
 
+  process: {
+    heading: 'Notre méthode',
+    subtitle:
+      'Un périmètre et un prix écrits avant de vous engager—démos chaque semaine, contrôle de sécurité avant mise en ligne et propriété intellectuelle intégrale.',
+    steps: [
+      {
+        number: '01',
+        title: 'Cadrage sur WhatsApp ou brief',
+        text: 'Expliquez votre besoin. Nous répondons sous 24\u00A0heures avec un plan clair et un devis écrit.'
+      },
+      {
+        number: '02',
+        title: 'Périmètre écrit & acompte',
+        text: 'Périmètre par jalons, prix fixe, cadre de test écrit (pour la sécurité) et acompte avant démarrage.',
+        isGate: true
+      },
+      {
+        number: '03',
+        title: 'Démos hebdo & contrôle sécurité',
+        text: 'Un logiciel fonctionnel chaque semaine, revu par notre responsable cybersécurité avant chaque mise en ligne.',
+        isGate: true
+      },
+      {
+        number: '04',
+        title: 'Remise & forfait maintenance',
+        text: '100\u00A0% du code et de la propriété intellectuelle au solde, plus un forfait mensuel optionnel.'
+      }
+    ],
+    modelsHeading: 'Trois façons de travailler ensemble',
+    models: [
+      {
+        id: 'security',
+        badge: 'Cybersécurité',
+        title: 'Revue AppSec & durcissement',
+        timeline: '1–2 semaines · Forfait fixe',
+        description:
+          'Tests d’intrusion autorisés et revue de code/API sous cadre de test écrit (Rules of Engagement) et NDA mutuel.',
+        deliverables: [
+          'Tests d’authentification, JWT & contrôle d’accès IDOR',
+          'Validation des API & durcissement serveur',
+          'Rapport clair avec plan de correction priorisé',
+          'Contre-vérification optionnelle après correctifs'
+        ],
+        ctaLabel: 'Cadrer une revue sécurité',
+        whatsappMessage:
+          'Bonjour DevSafe, j’aimerais cadrer une revue de sécurité applicative & durcissement.'
+      },
+      {
+        id: 'software',
+        badge: 'Logiciel',
+        title: 'Développement par jalons',
+        timeline: 'Par jalons · Rust / Web / Mobile',
+        description:
+          'Ingénierie complète avec backends Rust, plateformes web SvelteKit ou applications Flutter pensées pour les réseaux sobres en données.',
+        deliverables: [
+          'Rust (Axum, Tokio, ConnectRPC) & PostgreSQL RLS',
+          'Web SvelteKit ou application Android Flutter',
+          'Intégration MTN et Orange Mobile Money',
+          'Revue de sécurité avant la remise'
+        ],
+        ctaLabel: 'Cadrer un projet logiciel',
+        whatsappMessage:
+          'Bonjour DevSafe, j’aimerais cadrer un développement par jalons (Rust / web / mobile).'
+      },
+      {
+        id: 'care',
+        badge: 'Continu',
+        title: 'Forfait mensuel maintenance & sécurité',
+        timeline: 'Abonnement mensuel · Systèmes en ligne',
+        description:
+          'Gardez vos plateformes en production fiables, à jour et surveillées pour un montant mensuel prévisible.',
+        deliverables: [
+          'Suivi d’hébergement & disponibilité',
+          'Mises à jour de dépendances & correctifs sécurité',
+          'Vérification des webhooks Mobile Money',
+          'Petites évolutions planifiées & support prioritaire'
+        ],
+        ctaLabel: 'Demander un forfait maintenance',
+        whatsappMessage:
+          'Bonjour DevSafe, j’aimerais discuter d’un forfait mensuel de maintenance et sécurité.'
+      }
+    ],
+    priceNote:
+      'Les tarifs dépendent du périmètre, des intégrations et du délai—vous recevez toujours un devis écrit en FCFA, USD ou EUR avant de vous engager.'
+  },
+
+  faq: {
+    heading: 'Questions fréquentes',
+    subtitle: 'Pour toute autre question, écrivez-nous directement sur WhatsApp.',
+    items: [
+      {
+        q: 'Comment fonctionnent les tarifs et acomptes\u00A0?',
+        a: 'Chaque projet démarre avec un périmètre écrit et un prix fixe par jalon en FCFA, USD ou EUR. Un acompte ouvre chaque jalon, et les frais cloud ou SMS sont facturés séparément au coût réel.'
+      },
+      {
+        q: 'À qui appartiennent le code source et la propriété intellectuelle\u00A0?',
+        a: 'À vous. Le client détient 100\u00A0% du dépôt, de la configuration d’infrastructure et de la propriété intellectuelle dès le paiement du solde.'
+      },
+      {
+        q: 'Intégrez-vous MTN et Orange Mobile Money\u00A0?',
+        a: 'Oui. Nous avons livré des flux automatisés de collecte, séquestre et reversement MTN et Orange Mobile Money sur Eventra, SENDEUR et BookBridge.'
+      },
+      {
+        q: 'Comment gérez-vous la confidentialité et la conformité sécurité\u00A0?',
+        a: 'Chaque revue de sécurité s’exécute sous autorisation écrite signée, cadre de test (Rules of Engagement) et NDA mutuel. Lorsqu’un audit réglementaire obligatoire est requis par la loi camerounaise, nous intervenons en coordination avec des auditeurs agréés par l’ANTIC.'
+      }
+    ]
+  },
+
   ctaBanner: {
     heading: 'Parlons de votre projet',
     subtext:

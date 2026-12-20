@@ -268,7 +268,24 @@ const fr: SiteContent = {
           medium: 'https://medium.com/@tanyibesong.bryanmaurice'
         }
       }
-    ]
+    ],
+    ethos: {
+      eyebrow: 'Pourquoi nos clients nous choisissent',
+      pillars: [
+        {
+          title: 'En direct avec les ingénieurs',
+          text: 'Échangez directement avec le CTO qui écrit le backend Rust, le responsable cybersécurité qui revoit vos API et le fondateur qui pilote la livraison—sans intermédiaire.'
+        },
+        {
+          title: 'Jeunes, ambitieux, déjà en production',
+          text: 'Des ingénieurs cybersécurité et systèmes à Yaoundé, actifs à OWASP et GDGoC, primés à ICT for Africa (3e place) et PROMOTE 2026 (Top 5), qui livrent de vraies plateformes.'
+        },
+        {
+          title: 'Conçu pour les réalités locales',
+          text: 'Des backends Rust sobres en ressources, des interfaces SvelteKit & Flutter rapides et des flux MTN/Orange Mobile Money pensés pour les réseaux mobiles réels.'
+        }
+      ]
+    }
   },
 
   process: {

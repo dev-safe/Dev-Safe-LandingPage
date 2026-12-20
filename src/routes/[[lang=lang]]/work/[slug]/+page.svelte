@@ -91,8 +91,23 @@
     {/snippet}
   </PageHeader>
 
+  <section aria-label={project.title} class="bg-ds-surface border-b border-ds-border py-8">
+    <div class="max-w-6xl mx-auto px-6">
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {#each detail.metrics as metric (metric.label)}
+          <div>
+            <dt class="font-mono text-xs text-ds-fg-subtle">{metric.label}</dt>
+            <dd class="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ds-fg tracking-tight">
+              {metric.value}
+            </dd>
+          </div>
+        {/each}
+      </dl>
+    </div>
+  </section>
+
   {#if detail.story}
-    <DetailSection heading={detail.story.heading} surface>
+    <DetailSection heading={detail.story.heading}>
       <div class="max-w-3xl space-y-4">
         {#each detail.story.paragraphs as paragraph (paragraph)}
           <p class="text-base sm:text-lg text-ds-fg-muted leading-relaxed">
@@ -102,6 +117,21 @@
       </div>
     </DetailSection>
   {/if}
+
+  <DetailSection heading={detail.challenge.heading} surface={!!detail.story}>
+    <p class="max-w-3xl text-base sm:text-lg text-ds-fg-muted leading-relaxed mb-8">
+      {detail.challenge.summary}
+    </p>
+    <ol class="grid gap-4 md:grid-cols-3">
+      {#each detail.challenge.approaches as approach, i (approach.title)}
+        <li class="card p-5 sm:p-6 flex flex-col gap-2 {detail.story ? 'bg-ds-bg' : 'bg-ds-surface'}">
+          <span class="font-mono text-xs font-semibold text-ds-accent">0{i + 1}</span>
+          <h3 class="font-body text-base font-bold text-ds-fg leading-snug">{approach.title}</h3>
+          <p class="text-sm text-ds-fg-muted leading-relaxed">{approach.text}</p>
+        </li>
+      {/each}
+    </ol>
+  </DetailSection>
 
   <DetailSection heading={detail.features.heading} surface={!detail.story}>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

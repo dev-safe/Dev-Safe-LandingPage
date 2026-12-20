@@ -13,9 +13,9 @@ const serviceUpdated: Record<ServiceSlug, string> = {
   'software-development': '2026-12-17'
 };
 const projectUpdated: Record<ProjectSlug, string> = {
-  bookbridge: '2026-11-07',
-  sendeur: '2026-12-08',
-  eventra: '2026-12-08'
+  bookbridge: '2026-12-20',
+  sendeur: '2026-12-20',
+  eventra: '2026-12-20'
 };
 
 /**

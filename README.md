@@ -50,8 +50,10 @@ src/
 │   │   ├── Footer.svelte     # Footer links and contact info
 │   │   ├── GearWatermark.svelte # Decorative geometric gear SVG watermark
 │   │   ├── Hero.svelte       # Two-lane hero with Ferris & Rust gear + proof strip
+│   │   ├── HomeFaq.svelte    # Homepage accessible FAQ accordion
 │   │   ├── Navbar.svelte     # Responsive sticky header & mobile drawer
 │   │   ├── PhoneFrame.svelte      # Device & browser frames for product screenshots
+│   │   ├── ProcessAndModels.svelte # 4-step process strip & 3 engagement models
 │   │   ├── ProjectCard.svelte     # Single project card with product screenshot
 │   │   ├── ProjectShowcase.svelte # Unified selected work section (+ NDA line)
 │   │   ├── Seo.svelte        # <svelte:head> meta, canonical, OG, JSON-LD

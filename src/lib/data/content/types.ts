@@ -74,6 +74,24 @@ export type TeamMember = {
 export type TitledText = { title: string; text: string };
 export type FaqItem = { q: string; a: string };
 
+export type ProcessStep = {
+  number: string;
+  title: string;
+  text: string;
+  isGate?: boolean;
+};
+
+export type EngagementModel = {
+  id: 'security' | 'software' | 'care';
+  badge: string;
+  title: string;
+  timeline: string;
+  description: string;
+  deliverables: string[];
+  ctaLabel: string;
+  whatsappMessage: string;
+};
+
 /** Long-form content for a service page (`/services/{slug}`). */
 export type ServiceDetail = {
   seoTitle: string;

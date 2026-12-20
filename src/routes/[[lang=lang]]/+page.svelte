@@ -4,6 +4,8 @@
   import Services from '$lib/components/Services.svelte';
   import ProjectShowcase from '$lib/components/ProjectShowcase.svelte';
   import Team from '$lib/components/Team.svelte';
+  import ProcessAndModels from '$lib/components/ProcessAndModels.svelte';
+  import HomeFaq from '$lib/components/HomeFaq.svelte';
   import CTABanner from '$lib/components/CTABanner.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import Seo from '$lib/components/Seo.svelte';
@@ -21,6 +23,8 @@
   <Services />
   <ProjectShowcase />
   <Team />
+  <ProcessAndModels />
+  <HomeFaq />
   <CTABanner />
 </main>
 <Footer />

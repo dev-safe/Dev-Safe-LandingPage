@@ -9,7 +9,7 @@ import bookbridgeScreen from '$lib/assets/screens/bookbridge-home.webp';
 import type { Lang } from '$lib/config/site';
 import { bookbridgePlayUrl, googlePlayBadge } from './store';
 import details from './details/en';
-import type { ProjectSection, ServiceItem, ServiceOption, TeamMember } from './types';
+import type { EngagementModel, FaqItem, ProcessStep, ProjectSection, ServiceItem, ServiceOption, TeamMember } from './types';
 
 // English is the source of truth: `SiteContent` is inferred from this object and every
 // other language must match it exactly (see fr.ts), so a missing translation fails `npm run check`.
@@ -272,6 +272,115 @@ const en = {
         }
       }
     ] as TeamMember[]
+  },
+
+  process: {
+    heading: 'How we work',
+    subtitle:
+      'A written scope and price before you commit—weekly working demos, a security gate before release, and full client IP ownership.',
+    steps: [
+      {
+        number: '01',
+        title: 'Scoping on WhatsApp or brief',
+        text: 'Tell us what you need. We reply within 24 hours with a clear plan and a written quote.'
+      },
+      {
+        number: '02',
+        title: 'Written scope & deposit',
+        text: 'Fixed milestone scope, price, Rules of Engagement (for security), and kickoff deposit before work starts.',
+        isGate: true
+      },
+      {
+        number: '03',
+        title: 'Weekly demos & security gate',
+        text: 'Working software every week, reviewed by our Cybersecurity Lead before any release.',
+        isGate: true
+      },
+      {
+        number: '04',
+        title: 'Handover & care plan',
+        text: '100% code and IP ownership on final payment, plus an optional monthly care plan.'
+      }
+    ] as ProcessStep[],
+    modelsHeading: 'Three ways to work with us',
+    models: [
+      {
+        id: 'security',
+        badge: 'Cybersecurity',
+        title: 'AppSec Review & Hardening',
+        timeline: '1–2 weeks · Fixed scope',
+        description:
+          'Authorised penetration testing and code/API security review under written Rules of Engagement and mutual NDA.',
+        deliverables: [
+          'Auth, JWT & IDOR access-control testing',
+          'API input validation & server hardening',
+          'Prioritised plain-language remediation report',
+          'Optional re-verification once patched'
+        ],
+        ctaLabel: 'Scope a security review',
+        whatsappMessage:
+          'Hello DevSafe, I would like to scope an AppSec review & hardening engagement.'
+      },
+      {
+        id: 'software',
+        badge: 'Software',
+        title: 'Milestone System Build',
+        timeline: 'Milestone-based · Rust / Web / Mobile',
+        description:
+          'End-to-end engineering with Rust backends, SvelteKit web platforms or Flutter Android apps built for low-bandwidth reality.',
+        deliverables: [
+          'Rust (Axum, Tokio, ConnectRPC) & PostgreSQL RLS',
+          'SvelteKit web or Flutter Android client',
+          'MTN & Orange Mobile Money integration',
+          'Security gate review before handover'
+        ],
+        ctaLabel: 'Scope a system build',
+        whatsappMessage:
+          'Hello DevSafe, I would like to scope a milestone system build (Rust / web / mobile).'
+      },
+      {
+        id: 'care',
+        badge: 'Ongoing',
+        title: 'Monthly Care & Security Plan',
+        timeline: 'Monthly retainer · Live systems',
+        description:
+          'Keep shipped products reliable, patched and monitored on a predictable fixed monthly retainer.',
+        deliverables: [
+          'Hosting & uptime monitoring',
+          'Dependency & security patch updates',
+          'Mobile Money webhook health checks',
+          'Small scheduled improvements & priority fixes'
+        ],
+        ctaLabel: 'Ask about a care plan',
+        whatsappMessage:
+          'Hello DevSafe, I would like to discuss a monthly care & security plan for our live platform.'
+      }
+    ] as EngagementModel[],
+    priceNote:
+      'Pricing depends on scope, integrations and timeline—you always get a written quote in XAF, USD or EUR before committing.'
+  },
+
+  faq: {
+    heading: 'Questions, answered',
+    subtitle: 'Anything else, message us directly on WhatsApp.',
+    items: [
+      {
+        q: 'How do pricing and deposits work?',
+        a: 'Every project begins with a written scope and a fixed milestone price in XAF, USD or EUR before work starts. A kickoff deposit opens each milestone, and pass-through cloud or SMS costs are billed separately at cost.'
+      },
+      {
+        q: 'Who owns the source code and IP?',
+        a: 'You do. Clients receive 100% ownership of the repository, infrastructure configuration and intellectual property upon final milestone payment.'
+      },
+      {
+        q: 'Can you integrate MTN and Orange Mobile Money?',
+        a: 'Yes. We have shipped automated MTN and Orange Mobile Money collections, escrow and payouts across Eventra, SENDEUR and BookBridge.'
+      },
+      {
+        q: 'How do confidentiality and security compliance work?',
+        a: 'Every security review runs under signed written owner authorisation, Rules of Engagement and mutual NDA. Where formal statutory compliance audits are required under Cameroonian law, we coordinate alongside ANTIC-accredited auditors.'
+      }
+    ] as FaqItem[]
   },
 
   ctaBanner: {
